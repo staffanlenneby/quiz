@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teoriquiz: Fem ekonomiska teorier</title>
+<meta name="claude:search" content="Pluggquiz på svenska för gymnasiet om merkantilism, klassisk ekonomi, marxism, keynesianism och monetarism. Eleven svarar på flervalsfrågor, sätter steg i ordning och får förklaringar, resultat per teori och en pluggplan. Skifferblå och guldfärgad design.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--slate:#2F4858;--slate2:#4A6375;--gold:#C9A227;--bg:#F6F4EF;--card:#fff;--ink:#1d2730;--muted:#5c6770;--ok:#2E7D4F;--bad:#B23A3A;--line:#E3DFD6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.5 Lato,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--slate);color:#fff;padding:18px 20px;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:1.3rem}header p{margin:2px 0 0;font-size:.9rem;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:20px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:16px}
+.card h2{font-size:1.15rem;margin:0 0 8px;color:var(--slate)}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.area{color:var(--slate2);font-weight:700}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}.bar div{height:100%;background:var(--gold)}
+.q{font-size:1.15rem;font-weight:700;margin:0 0 14px}.hint{color:var(--muted);font-size:.93rem;margin:0 0 14px}
+button{font:inherit;cursor:pointer;border-radius:8px;min-height:44px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.primary{background:var(--slate);color:#fff;border:0;padding:11px 18px;font-weight:700}.primary:hover{background:var(--slate2)}
+.ghost{background:#fff;border:1px solid var(--slate);color:var(--slate);padding:10px 16px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.opt{display:block;width:100%;text-align:left;color:var(--ink);background:#fff;border:1px solid var(--line);padding:12px 14px;margin:8px 0}
+.opt:hover:not(:disabled){border-color:var(--slate2);background:#F2F5F7}
+.opt b{color:var(--slate2);margin-right:8px}.menu b{display:block;margin:0 0 2px}
+.opt:disabled{opacity:1;cursor:default}.menu.opt:disabled{opacity:.5}
+.opt.sel{border-color:var(--slate);background:#EAF0F4}.opt.right{border-color:var(--ok);background:#EAF5EE}.opt.wrong{border-color:var(--bad);background:#FBECEC}
+.opt.used{opacity:.35}
+.chain{margin:0 0 12px;padding:10px 10px 10px 36px;background:#EAF0F4;border-radius:8px;min-height:48px}.chain li{padding:3px 0}.chain:empty::before{content:"Tryck på det som kommer först";color:var(--muted);margin-left:-22px}
+textarea{width:100%;min-height:190px;font:inherit;padding:12px;border:1px solid var(--slate2);border-radius:8px;resize:vertical;color:var(--ink);background:#fff}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0}.chk input{width:20px;height:20px;flex:none;margin-top:2px}
+.fb{margin-top:16px;padding:14px;border-radius:8px;border-left:4px solid var(--slate);background:#EAF0F4}.fb.ok{background:#EAF5EE;border-color:var(--ok)}.fb.bad{background:#FBECEC;border-color:var(--bad)}.fb p{margin:6px 0}
+.ref{color:var(--muted);font-size:.9rem}
+.again{font-size:.8rem;background:var(--gold);color:#1d2730;padding:2px 8px;border-radius:10px;margin-left:6px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:.95rem}th{color:var(--muted)}td:nth-child(n+2),th:nth-child(n+2){white-space:nowrap;text-align:right}
+.big{font-size:2rem;font-weight:900;color:var(--slate);margin:0}li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header><h1>Teoriquiz: fem ekonomiska teorier</h1><p>Samhällskunskap 2 · Moment 3 · Inför skrivprovet</p></header>
+<main id="app"></main>
+<script>
+const AREAS={"Merkantilism":["A","s. 396–400"],"Klassisk ekonomi":["A","s. 402–405"],"Marxism":["A","s. 409–413"],"Keynesianism":["A","s. 413–418"],"Monetarism":["A","s. 418–421"],"Jämför teorierna":["A","s. 396–421"]};
+const K=Object.keys(AREAS);
+// [område, fråga, [rätt svar, fel, fel, fel], [varför fel 1–3], förklaring]
+const MC=[
+[0,"När var merkantilismen som starkast?",["På 1500- och 1600-talen","På medeltiden, före år 1400","På 1800-talet, i industrisamhället","På 1930-talet, under den stora krisen"],["Merkantilismen växte fram när handeln över haven ökade, efter medeltiden.","Då var det klassisk ekonomi och Marx som diskuterades.","Då kom Keynes idéer."],"Merkantilismen hör till tiden när kungarna byggde starka stater och handeln över haven växte."],
+[0,"Vad ville merkantilisterna att staten skulle göra med handeln?",["Styra den, till exempel med tullar","Låta den vara fri mellan alla länder","Lämna över den till arbetarna","Stoppa all handel med andra länder"],["Det ville Adam Smith och David Ricardo.","Det ligger närmare Marx.","De ville handla, men sälja mer än de köpte."],"Staten skulle hjälpa exporten och hindra importen. Tullar gör utländska varor dyrare."],
+[0,"Varför ville kungarna samla guld och silver i landet?",["De kunde betala krig och bygga en stark stat","De ville få priserna i landet att sjunka","De ville dela ut det till fattiga bönder","De ville att folk skulle spara på banken"],["Mer guld och silver gör snarare att priserna stiger.","Syftet var att göra staten stark.","Det handlade om statens makt, inte om folks sparande."],"För merkantilisterna hängde rikedom och makt ihop. Den stat som hade mycket guld kunde betala soldater och skepp."],
+[0,"Ett land köper billig ull från utlandet och säljer färdiga kläder dyrt. Varför gillar en merkantilist det?",["Landet får in mer pengar än det betalar ut","Båda länderna tjänar lika mycket på det","Kunderna i landet får billigare kläder","Arbetarna får en större del av vinsten"],["Merkantilisten bryr sig om det egna landet.","Kläderna säljs utomlands. Målet är att få in pengar.","Merkantilisten tänker på statens rikedom, inte på lönerna."],"Importera råvaror och exportera färdiga varor. De färdiga varorna är dyrare, så landet får ett överskott i handeln."],
+[0,"Hur såg merkantilisterna på handeln mellan två länder?",["Det ena landet vinner och det andra förlorar","Båda länderna vinner om handeln är fri","Handeln gör alla länder lika rika till slut","Handeln påverkar inte hur rikt landet blir"],["Det menade Smith och Ricardo.","Merkantilisterna trodde att länderna tävlade om samma rikedom.","De såg handeln som det viktigaste sättet att bli rik."],"De trodde att det fanns en bestämd mängd rikedom i världen. Om ett land fick mer måste ett annat få mindre."],
+
+[1,"Vilken bok gav Adam Smith ut 1776?",["Nationernas välstånd","Kapitalet","Kommunistiska manifestet","Fursten"],["Den skrev Karl Marx på 1800-talet.","Den skrev Karl Marx och Friedrich Engels 1848.","Den skrev Machiavelli på 1500-talet. Den handlar om makt."],"I Nationernas välstånd förklarade Smith hur marknaden fungerar. Boken blev grunden för klassisk ekonomi."],
+[1,"Två kiosker ligger bredvid varandra. Den ena tar för mycket betalt. Vad händer, enligt Smith?",["Kunderna går till den andra, så kiosken måste sänka priset","Staten går in och bestämmer vad varorna ska kosta","Båda kioskerna höjer priset, och kunderna får betala","De anställda tar över kiosken och delar på vinsten"],["Smith ville att marknaden skulle sätta priset.","Då kan en tredje kiosk öppna och ta kunderna med lägre priser.","Det är Marx tanke."],"Konkurrensen håller priserna nere. Ingen behöver styra, eftersom kunderna väljer den som är bäst eller billigast."],
+[1,"I en nålfabrik gör varje arbetare bara en liten del av nålen. Vad ville Smith visa med det exemplet?",["Arbetsdelning gör att man hinner tillverka mycket mer","Arbetarna blir utnyttjade av den som äger fabriken","Staten måste hjälpa fabriken att sälja sina nålar","Fabriken behöver skydd mot nålar från andra länder"],["Det är Marx som fokuserar på utsugning.","Smith ville att staten skulle lägga sig i lite.","Tullar är merkantilism."],"När var och en är specialist på en sak går arbetet snabbare. Då blir varorna fler och billigare."],
+[1,"Sverige är bra på att göra lastbilar men behöver dyra växthus för bananer. Vad hade Ricardo sagt?",["Gör lastbilar och köp bananer från andra länder","Gör båda, så att landet klarar sig självt","Lägg tull på bananer, så att svenska odlare skyddas","Låt staten bestämma hur många bananer folk får"],["Då lägger Sverige arbete på något som andra gör bättre.","Ricardo var emot tullar.","Det är planekonomi."],"Varje land ska göra det som det är jämförelsevis bäst på och byta till sig resten. Det kallas komparativa fördelar."],
+[1,"Vad tyckte Adam Smith om tullar?",["De hindrar handeln och gör varor dyrare","De gör landet rikt på guld och silver","De skyddar arbetarna mot fabriksägarna","De skapar jobb när det är lågkonjunktur"],["Så tänkte merkantilisterna.","Det menade inte Smith. Klasskamp är Marx ämne.","Det är ingen del av klassisk ekonomi."],"Smith ville ha frihandel. Han kritiserade merkantilisterna, som ville skydda det egna landet med tullar."],
+[1,"Vilken uppgift tyckte Smith att staten skulle ha?",["Sköta försvaret och domstolarna","Bestämma löner och priser","Äga de viktigaste fabrikerna","Skapa jobb när det är kris"],["Löner och priser skulle marknaden bestämma.","Företagen skulle vara privata.","Det är Keynes."],"Staten skulle vara liten men se till att landet var tryggt och att lagarna följdes."],
+
+[2,"Vilka två grupper stod mot varandra i industrisamhället, enligt Marx?",["Arbetarna och fabriksägarna","Kungarna och bönderna","Köpmännen och sjömännen","Politikerna och bankerna"],["Det liknar feodalsamhället, före industrierna.","Handeln är viktigast för merkantilisterna.","Marx delade in samhället efter vem som äger."],"Marx såg historien som en kamp mellan klasser. I industrisamhället var det de som ägde mot de som arbetade."],
+[2,"Vad är produktionsmedel?",["Det som behövs för att tillverka varor, som maskiner","Den lön som arbetaren får för sitt arbete","De varor som fabriken säljer i butiker","De lagar som företagen måste följa"],["Lönen är vad arbetaren får. Produktionsmedel är det man arbetar med.","Varorna är resultatet av arbetet.","Lagar ingår inte i produktionsmedlen."],"Fabriker, maskiner och jord är produktionsmedel. Den som äger dem bestämmer över arbetet, menade Marx."],
+[2,"Varför trodde Marx att det skulle bli revolution?",["Arbetarna skulle få det sämre och till slut göra uppror","Staten skulle höja skatten så att företagen gjorde uppror","Länderna skulle börja kriga mot varandra om guldet","Priserna skulle sjunka så att alla förlorade sina jobb"],["Marx talade om konflikten mellan arbetare och ägare.","Det är merkantilisterna som bryr sig om guldet.","Det är deflation, och det var inte Marx huvudtanke."],"Ägarna konkurrerar och pressar ned lönerna. Till slut skulle arbetarna gå ihop och ta makten, trodde Marx."],
+[2,"Vem bestämmer vad som ska tillverkas i en planekonomi?",["Staten, som gör en plan","Kunderna, genom det de köper","Företagen, som tävlar om kunder","Riksbanken, genom räntan"],["Så är det i en marknadsekonomi.","I en planekonomi äger staten företagen.","Räntan styr inte vad fabrikerna tillverkar."],"Staten äger företagen och bestämmer hur mycket som ska göras och vad det ska kosta. Sovjetunionen hade planekonomi."],
+[2,"Varför blev det ofta brist på varor i planekonomier?",["Staten hade svårt att veta vad folk behövde","Företagen konkurrerade för hårt med varandra","Folk sparade alla sina pengar på banken","Tullarna var för låga, så varorna såldes utomlands"],["Det fanns nästan ingen konkurrens.","Folk ville handla, men det fanns för lite att köpa.","Staten styrde handeln. Låga tullar var inte problemet."],"I en marknadsekonomi stiger priset när något tar slut, och då tillverkas mer. I en planekonomi saknas den signalen."],
+[2,"Vad ville Marx göra med det privata ägandet av fabriker?",["Avskaffa det, så att arbetarna äger dem tillsammans","Skydda det, så att ägarna vågar satsa mer pengar","Behålla det, men låta ägarna betala högre skatt","Utöka det, så att fler kan starta egna företag"],["Det stämmer bättre med Smith.","Högre skatt räckte inte för Marx. Ägarna hade fortfarande haft makten.","Marx ville ta bort det privata ägandet av fabriker."],"Marx menade att orättvisan beror på ägandet. Därför måste ägandet ändras."],
+
+[3,"Vilken händelse formade Keynes idéer mest?",["Den stora krisen på 1930-talet","Oljekrisen på 1970-talet","Industrialiseringen på 1800-talet","Upptäcktsresorna på 1500-talet"],["Då fick Keynes idéer i stället problem.","Den påverkade Marx.","De hör ihop med merkantilismen."],"På 1930-talet var miljoner människor arbetslösa i många år. Keynes såg att marknaden inte löste krisen själv."],
+[3,"Vad betyder efterfrågan?",["Hur mycket folk vill och kan köpa","Hur mycket företagen kan tillverka","Hur mycket pengar staten har lånat","Hur många som är utan jobb"],["Det är utbudet.","Det är statsskulden.","Det är arbetslösheten."],"Efterfrågan är centralt hos Keynes. När den är låg säljer företagen lite och säger upp folk."],
+[3,"Staten ska satsa pengar i en kris. Var kommer pengarna ifrån, enligt Keynes?",["Staten lånar och betalar tillbaka när tiderna blir bättre","Staten höjer skatten för alla mitt under krisen","Staten säljer landets guld till andra länder","Staten tar över vinsterna från de stora företagen"],["Då får folk mindre att handla för, och krisen blir värre.","Keynes lösning bygger på lån.","Det ligger närmare Marx."],"Underskott i dåliga tider är okej, tyckte Keynes. I goda tider ska staten betala tillbaka."],
+[3,"I vilket läge hade Keynes sagt att staten ska bromsa?",["Nästan alla har jobb och priserna rusar","Fabrikerna stänger och många blir uppsagda","Folk är oroliga och sparar sina pengar","Priserna sjunker och butikerna säljer lite"],["Då ska staten satsa.","Då ska staten hålla uppe efterfrågan.","Då behöver ekonomin få fart."],"Keynes ville jämna ut ekonomin: gasa i dåliga tider och bromsa i goda."],
+[3,"Vad tyckte Keynes om marknadsekonomin?",["Den ska vara kvar, men staten ska hjälpa den i kriser","Den ska avskaffas, så att staten äger företagen","Den ska lämnas i fred, även när det är kris","Den ska ersättas av handel som kungen styr"],["Det är planekonomi. Keynes ville behålla privata företag.","Det liknar klassisk ekonomi.","Det är merkantilism."],"Många blandar ihop Keynes med Marx. Keynes ville få marknadsekonomin att fungera bättre."],
+
+[4,"När fick Milton Friedmans idéer stort genomslag?",["På 1970- och 1980-talen","På 1930- och 1940-talen","Under 1800-talet","Under 1700-talet"],["Då kom Keynes idéer.","Då skrev Marx sina texter.","Då skrev Adam Smith."],"På 1970-talet steg både priserna och arbetslösheten. Då blev många länder missnöjda med Keynes och lyssnade på Friedman."],
+[4,"Vad är penningmängden?",["Alla pengar som finns i ekonomin","Pengarna i statens budget","Pengarna som ett företag tjänar","Pengarna som landet har lånat"],["Budgeten visar statens inkomster och utgifter.","Det är vinst.","Det är statsskulden."],"Friedman menade att penningmängden ska växa långsamt och jämnt. Annars stiger priserna."],
+[4,"Ett land har bara tio äpplen och tio kronor. Ett äpple kostar en krona. Nu trycks tio kronor till. Vad kostar ett äpple, enligt Friedman?",["Två kronor","En krona","Femtio öre","Tio kronor"],["Nu finns det dubbelt så mycket pengar, så priset ändras.","Mer pengar gör att priset stiger.","Priset blir dubbelt så högt, inte tio gånger så högt."],"Tjugo kronor ska räcka till tio äpplen. Pengarna har blivit fler, men äpplena är lika många. Exemplet är förenklat, men det visar tanken."],
+[4,"Vem har den viktigaste uppgiften, enligt en monetarist?",["Centralbanken, som ser till att pengarna behåller sitt värde","Regeringen, som bygger vägar när folk saknar jobb","Arbetarna, som ska ta över företagen från ägarna","Tullen, som stoppar varor från andra länder"],["Det är Keynes.","Det är Marx.","Det är merkantilismen."],"I Sverige heter centralbanken Riksbanken. Det viktigaste är att inflationen är låg."],
+[4,"Vad är problemet med att staten satsar i varje kris, enligt Friedman?",["Satsningarna kommer ofta för sent och kan driva upp priserna","Satsningarna gör att landets guld försvinner utomlands","Satsningarna gör fabriksägarna rika på arbetarnas bekostnad","Satsningarna gör att folk sparar i stället för att handla"],["Det är så merkantilister tänker.","Det är så Marx tänker.","Satsningar brukar ge folk mer att handla för."],"Det tar tid att besluta och bygga. När pengarna väl kommer kan ekonomin redan gå bra, och då stiger priserna."],
+
+[5,"”Köp från våra egna fabriker! Stoppa varorna från utlandet!” Vem kan ha sagt det?",["En merkantilist","En klassisk ekonom","En monetarist","En keynesian"],["En klassisk ekonom vill ha frihandel.","En monetarist litar på marknaden.","En keynesian talar mest om vad staten ska göra i kriser."],"Merkantilister vill skydda det egna landets företag."],
+[5,"”Vi bygger broar nu, så att folk får lön att handla för.” Vem kan ha sagt det?",["En keynesian","En monetarist","En klassisk ekonom","En merkantilist"],["En monetarist är rädd att satsningarna ger högre priser.","En klassisk ekonom litar på att marknaden löser krisen.","En merkantilist talar mest om handel med andra länder."],"Staten skapar jobb, jobben ger lön och lönen blir köp. Så tänkte Keynes."],
+[5,"”Fabriken ska ägas av dem som arbetar i den.” Vem kan ha sagt det?",["En marxist","En keynesian","En merkantilist","En monetarist"],["En keynesian vill behålla privata företag.","En merkantilist bryr sig om handeln och statens makt.","En monetarist vill ha privata företag och liten stat."],"För Marx är frågan om vem som äger den viktigaste."],
+[5,"”Sluta trycka pengar, annars blir allting dyrare.” Vem kan ha sagt det?",["En monetarist","En keynesian","En marxist","En merkantilist"],["En keynesian är mer orolig för arbetslösheten.","En marxist talar om klasser och ägande.","En merkantilist vill ha in mer guld och silver i landet."],"Friedman menade att för mycket pengar ger inflation."],
+[5,"”Låt företagen tävla fritt, så får kunderna det bästa priset.” Vem kan ha sagt det?",["En klassisk ekonom","En merkantilist","En marxist","En keynesian"],["En merkantilist vill att staten styr.","En marxist menar att konkurrensen pressar ned lönerna.","En keynesian vill ha en stat som går in i kriser."],"Adam Smith menade att konkurrens är bra för kunderna."],
+[5,"Vilka två teorier vill att staten lägger sig i så lite som möjligt?",["Klassisk ekonomi och monetarism","Merkantilism och keynesianism","Marxism och klassisk ekonomi","Keynesianism och monetarism"],["Båda vill att staten gör mycket, men på olika sätt.","Klassisk ekonomi stämmer, men Marx ville ändra hela ekonomin.","Monetarism stämmer, men Keynes ville att staten går in i kriser."],"Smith och Friedman litar båda på marknaden, fast de levde 200 år från varandra."],
+[5,"Vilken teori riktade Adam Smith sin kritik mot?",["Merkantilismen","Marxismen","Keynesianismen","Monetarismen"],["Marx kom efter Smith.","Keynes kom på 1900-talet.","Friedman kom på 1900-talet."],"Smith menade att tullar och förbud gör länder fattigare. Frihandel gör dem rikare."],
+[5,"Vad är den viktigaste skillnaden mellan Marx och Keynes?",["Marx ville avskaffa kapitalismen, Keynes ville få den att fungera","Marx ville behålla kapitalismen, Keynes ville avskaffa den","Marx ville ha frihandel, Keynes ville ha höga tullar","Marx ville ha låg inflation, Keynes ville ha hög"],["Det är tvärtom.","Handeln är inte den viktigaste skillnaden.","Inflationen är Friedmans stora fråga."],"Båda såg problem med kapitalismen. Marx ville ha revolution, medan Keynes ville att staten skulle hjälpa till."],
+[5,"Billiga kläder från utlandet säljs i landet. Vad tycker en merkantilist och Adam Smith?",["Merkantilisten vill stoppa dem, Smith vill släppa in dem","Merkantilisten vill släppa in dem, Smith vill stoppa dem","Båda vill stoppa dem, så att de egna fabrikerna skyddas","Båda vill släppa in dem, så att kunderna får lägre pris"],["Det är tvärtom.","Det gäller bara merkantilisten.","Det gäller bara Smith."],"De är oense om frihandel. Merkantilisten ser till statens rikedom och Smith till att marknaden är fri."]
+];
+// [område, fråga, [steg i rätt ordning], förklaring]
+const CH=[
+[5,"Sätt teorierna i tidsordning. Börja med den äldsta.",["Merkantilism","Klassisk ekonomi","Marxism","Keynesianism","Monetarism"],"Merkantilismen kommer från 1500- och 1600-talen, Smith från 1700-talet och Marx från 1800-talet. Keynes slog igenom på 1930-talet och Friedman på 1970-talet."],
+[2,"Hur skulle det gå till, enligt Marx? Sätt stegen i ordning.",["Fabriksägarna pressar ned lönerna","Arbetarna blir fattigare","Arbetarna ser att de är utnyttjade och går ihop","Arbetarna gör revolution och tar över fabrikerna"],"Marx trodde att kapitalismen skulle skapa sin egen motståndare: arbetarklassen."],
+[3,"Det blir kris. Vad händer, och hur vill Keynes lösa det? Sätt stegen i ordning.",["Folk blir oroliga och slutar handla","Företagen säljer mindre och säger upp personal","Staten lånar pengar och bygger vägar","Vägarbetarna får lön och börjar handla igen"],"Staten gör det som folk och företag inte vågar: den använder pengar. Då kommer efterfrågan tillbaka."],
+[4,"Hur uppstår inflation, enligt Friedman? Sätt stegen i ordning.",["Det kommer ut för mycket pengar i ekonomin","Folk får mer pengar att handla för","Det finns lika många varor, så priserna stiger","Centralbanken bromsar, och priserna lugnar sig"],"För Friedman börjar inflationen med pengarna. Därför är det centralbanken som ska stoppa den."]
+];
+const ITEMS=[...MC.map(q=>({t:"q",a:K[q[0]],q:q[1],o:q[2],w:["",...q[3]],e:q[4]})),...CH.map(c=>({t:"k",a:K[c[0]],q:c[1],o:c[2],e:c[3]}))];
+const app=document.getElementById("app"),KEY="sam2_teorier_svaga";
+let mem=[],queue,total,stats,first,need,cur,sel,wrote;
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return mem}};
+const save=w=>{mem=w;try{localStorage.setItem(KEY,JSON.stringify(w))}catch(e){}};
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const draw=h=>{app.innerHTML=h;scrollTo(0,0)};
+function start(){const n=load().length;
+const b=(m,t,d,off)=>`<button class="opt menu" onclick="begin('${m}')" ${off?"disabled":""}><b>${t}</b>${d}</button>`;
+draw(`<div class="card"><p class="q">Vad vill du träna på?</p>
+${b("alla","Hela quizet",ITEMS.length+" frågor. Ungefär 20–30 minuter.")}
+${b("snabb","Snabb repetition","15 blandade frågor. Ungefär 8 minuter.")}
+${b("svaga","Dina svåra frågor",n?n+" frågor som du har svarat fel på eller gissat på.":"Här samlas frågor som du svarar fel på eller gissar på.",!n)}
+</div><div class="card"><p class="q">Träna på en teori</p>${K.map(a=>b(a,a,ITEMS.filter(x=>x.a==a).length+" frågor · Reflex 123, "+AREAS[a][1])).join("")}</div>
+<div class="card"><h2>Så fungerar det</h2><p>Frågan visas först utan svar. Tänk efter, klicka fram alternativen och säg om du är säker. Svarar du fel kommer frågan tillbaka tills du har svarat rätt två gånger.</p><p class="ref">Inget skickas till läraren.</p></div>`)}
+function begin(m){let p=ITEMS.map((_,i)=>i);
+if(m=="snabb")p=sh(p.filter(i=>ITEMS[i].t!="s")).slice(0,15);
+else if(m=="svaga"){const w=load();p=p.filter(i=>w.includes(ITEMS[i].q))}
+else if(m!="alla")p=p.filter(i=>ITEMS[i].a==m);
+if(!p.length)return start();
+queue=sh(p);
+total=p.length;stats={};K.forEach(a=>stats[a]=[0,0]);first={};need={};wrote=0;next()}
+const doneN=()=>Object.keys(first).length+wrote;
+function head(x,ag){return `<div class="meta"><span class="area">${x.a}</span><span>${doneN()} av ${total} klara${ag?'<span class="again">igen</span>':""}</span></div><div class="bar"><div style="width:${100*doneN()/total}%"></div></div>`}
+function next(){if(!queue.length)return result();cur=queue.shift();const x=ITEMS[cur],h=head(x,cur in first);
+if(x.t=="q")draw(`<div class="card">${h}<p class="q">${x.q}</p><div id="z"><p class="hint">Svara i huvudet först.</p><button class="ghost" onclick="reveal()">Visa alternativ</button></div></div>`);
+else if(x.t=="k"){sel=[];x.s=sh(x.o.map((_,i)=>i));draw(`<div class="card">${h}<p class="q">${x.q}</p><p class="hint">Tryck på dem i rätt ordning.</p><ol class="chain" id="ch"></ol><div id="z"></div></div>`);chain()}
+else draw(`<div class="card">${h}<p class="q">${x.q}</p><p class="hint">${x.h}</p><textarea id="ta" aria-label="Ditt svar" placeholder="Skriv ditt svar här"></textarea><p class="ref">Texten sparas inte. Vill du ha kvar den kan du kopiera den.</p><div id="z"><div class="row"><button class="primary" onclick="check()">Jag är klar, granska svaret</button><button class="ghost" onclick="wrote++;next()">Hoppa över</button></div></div></div>`)}
+function reveal(){const x=ITEMS[cur];sel=null;document.getElementById("z").innerHTML=sh([0,1,2,3]).map((o,k)=>`<button class="opt" data-o="${o}" onclick="pick(this)"><b>${"ABCD"[k]}</b>${x.o[o]}</button>`).join("")+`<div id="cf" hidden><p class="hint">Är du säker?</p><div class="row"><button class="primary" onclick="answer(1)">Jag är säker</button><button class="ghost" onclick="answer(0)">Jag gissar</button></div></div><div id="fb" aria-live="polite"></div>`}
+function pick(b){document.querySelectorAll(".opt").forEach(e=>e.classList.remove("sel"));b.classList.add("sel");sel=+b.dataset.o;document.getElementById("cf").hidden=false}
+function chain(){const x=ITEMS[cur];document.getElementById("ch").innerHTML=sel.map(i=>`<li>${x.o[i]}</li>`).join("");
+document.getElementById("z").innerHTML=x.s.map(i=>`<button class="opt ${sel.includes(i)?"used":""}" ${sel.includes(i)?"disabled":""} onclick="sel.push(${i});chain()">${x.o[i]}</button>`).join("")+(sel.length?`<div class="row">${sel.length==x.o.length?'<button class="primary" onclick="answer(1)">Svara</button>':""}<button class="ghost" onclick="sel.pop();chain()">Ångra</button></div>`:"")+`<div id="fb" aria-live="polite"></div>`}
+function answer(sure){const x=ITEMS[cur],ok=x.t=="q"?sel===0:sel.every((v,i)=>v===i);
+if(x.t=="q"){document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(+b.dataset.o===0)b.classList.add("right");else if(+b.dataset.o===sel)b.classList.add("wrong")});document.getElementById("cf").remove()}
+else document.getElementById("z").innerHTML='<div id="fb" aria-live="polite"></div>';
+let note="";const re=n=>queue.splice(Math.min(queue.length,n),0,cur);
+if(!(cur in first)){first[cur]={ok,sure};stats[x.a][1]++;if(ok)stats[x.a][0]++;
+let w=load().filter(q=>q!=x.q);if(!ok||!sure)w.push(x.q);save(w);
+if(ok&&!sure){need[cur]=1;re(4);note="Du gissade rätt. Frågan kommer tillbaka en gång till."}}
+else if(ok){need[cur]--;if(need[cur]>0)re(4)}
+if(!ok){need[cur]=2;re(3);note="Frågan kommer tillbaka. Du behöver svara rätt på den två gånger."}
+document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><p><b>${ok?"Rätt!":x.t=="q"?"Fel. Rätt svar: "+x.o[0]:"Fel. Rätt ordning:"}</b></p>${!ok&&x.t=="k"?"<ol>"+x.o.map(s=>`<li>${s}</li>`).join("")+"</ol>":""}${!ok&&x.t=="q"?`<p><b>Ditt svar:</b> ${x.w[sel]}</p>`:""}<p>${x.e}</p><p class="ref">Läs mer: Reflex 123, ${AREAS[x.a][1]}</p>${note?`<p class="ref">${note}</p>`:""}</div><div class="row"><button class="primary" id="nx" onclick="next()">Nästa</button></div>`;
+document.getElementById("nx").focus({preventScroll:true});document.getElementById("fb").scrollIntoView({block:"nearest"})}
+function check(){const x=ITEMS[cur];document.getElementById("z").innerHTML=`<h2 style="margin-top:18px">Granska ditt svar</h2><p class="hint">Läs din text. Kryssa bara för det som faktiskt står där. Ändra i texten om något saknas.</p>${x.c.map(c=>`<label class="chk"><input type="checkbox"><span>${c}</span></label>`).join("")}<div class="row"><button class="ghost" onclick="model()">Visa ett exempelsvar</button></div><div id="mo"></div>`}
+function model(){const x=ITEMS[cur];document.getElementById("mo").innerHTML=`<div class="fb"><p><b>Så här kan ett bra svar se ut</b></p>${x.m.split("\n\n").map(p=>`<p>${p}</p>`).join("")}<p class="ref">Andra svar kan vara lika bra. Vad gör exempelsvaret som du kan använda i din egen text?</p></div><div class="row"><button class="primary" onclick="wrote++;next()">Nästa</button></div>`}
+function result(){const f=Object.entries(first),r=f.filter(([,v])=>v.ok).length;
+const rows=K.filter(a=>stats[a][1]).map(a=>({a,r:stats[a][0],n:stats[a][1],p:Math.round(100*stats[a][0]/stats[a][1])}));
+const plan=rows.filter(x=>x.p<100).sort((x,y)=>x.p-y.p),sw=f.filter(([i,v])=>!v.ok&&v.sure).map(([i])=>ITEMS[i]);
+draw(`<div class="card"><p class="big">${f.length?r+" av "+f.length:"Klart"}</p><p>${f.length?"rätt på första försöket.":"Du har gått igenom skrivuppgifterna."}</p></div>
+${rows.length?`<div class="card"><h2>Rätt per område</h2><table><tr><th>Område</th><th>Rätt</th><th></th></tr>${rows.map(x=>`<tr><td>${x.a}</td><td>${x.r} av ${x.n}</td><td>${x.p} %</td></tr>`).join("")}</table></div>`:""}
+${sw.length?`<div class="card"><h2>Fel som du var säker på</h2><p class="hint">Börja med de här.</p><ul>${sw.map(x=>`<li><b>${x.q}</b><br>${x.t=="q"?"Rätt svar: "+x.o[0]:"Rätt ordning: "+x.o.join(" → ")}</li>`).join("")}</ul></div>`:""}
+<div class="card"><h2>Plugga på det här</h2>${plan.length?`<ol>${plan.map(x=>`<li><b>${x.a}</b> (${x.p} %). Reflex 123, ${AREAS[x.a][1]}.</li>`).join("")}</ol>`:"<p>Du hade inga fel. Nu kan du teorierna.</p>"}<div class="row"><button class="primary" onclick="start()">Till början</button></div></div>`)}
+start();
+</script>
+</body>
+</html>
