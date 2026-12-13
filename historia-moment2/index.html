@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revolutionerna till imperialismen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+/* Layout: en smal kolumn, ett kort i taget. Skifferblått och guld som i lektionernas bilder. */
+:root {
+  --bg: #F6F7F9; --card: #FFFFFF; --ink: #2B3445; --muted: #5E6878; --line: #DCE0E7;
+  --navy: #37435A; --gold: #B07D1F; --goldbg: #F8ECD6;
+  --ok: #2E7D4F; --okbg: #E3F2E9; --bad: #B03A2E; --badbg: #FBE7E4;
+  --sel: #E6EAF2;
+  --font: "Lato", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161B24; --card: #1F2633; --ink: #E7EAF0; --muted: #A3ACBB; --line: #333C4C;
+  --navy: #9FB2D6; --gold: #E2B969; --goldbg: #3A3222;
+  --ok: #6FCB95; --okbg: #1D3328; --bad: #F08D80; --badbg: #3A2220; --sel: #2B3446; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161B24; --card: #1F2633; --ink: #E7EAF0; --muted: #A3ACBB; --line: #333C4C;
+  --navy: #9FB2D6; --gold: #E2B969; --goldbg: #3A3222;
+  --ok: #6FCB95; --okbg: #1D3328; --bad: #F08D80; --badbg: #3A2220; --sel: #2B3446; color-scheme: dark }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { background: var(--bg); }
+body { color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.5; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+h1 { font-size: 1.9rem; font-weight: 900; color: var(--navy); margin: 0; line-height: 1.15; text-wrap: balance; }
+h2 { font-size: 1.25rem; color: var(--navy); margin: 0; text-wrap: balance; }
+.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: grid; gap: 14px; }
+.muted { color: var(--muted); }
+p { margin: 0; }
+ol.rules { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid transparent; padding: 12px 18px; font-weight: 700; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.primary { background: var(--navy); color: var(--card); }
+.secondary { background: transparent; color: var(--navy); border-color: var(--line); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--gold); width: 0; transition: width .3s; }
+.badge { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--goldbg); color: var(--ink); }
+.qtext { font-size: 1.2rem; font-weight: 700; line-height: 1.4; }
+.think { background: var(--goldbg); border-radius: 8px; padding: 12px 14px; font-size: .95rem; }
+.opts { display: grid; gap: 10px; }
+.opt { text-align: left; background: var(--card); color: var(--ink); border: 1.5px solid var(--line); font-weight: 400; display: flex; gap: 12px; align-items: flex-start; }
+.opt .k { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center; background: var(--sel); font-weight: 700; font-size: .85rem; }
+.opt.chosen { border-color: var(--navy); background: var(--sel); }
+.opt.right { border-color: var(--ok); background: var(--okbg); }
+.opt.wrong { border-color: var(--bad); background: var(--badbg); }
+.opt:disabled { opacity: 1; cursor: default; }
+.verdict { font-weight: 900; font-size: 1.1rem; }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.fb { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+.fb b { color: var(--navy); }
+.ref { font-size: .85rem; color: var(--muted); }
+.score { font-size: 2.6rem; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { font-size: .8rem; font-weight: 700; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+.pill.s { background: var(--okbg); color: var(--ok); } .pill.r { background: var(--goldbg); color: var(--gold); } .pill.p { background: var(--badbg); color: var(--bad); }
+ul.list, ol.list { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; }
+ul.list li span, ol.list li span { display: block; color: var(--muted); font-size: .95rem; }
+.keys { font-size: .8rem; color: var(--muted); }
+@media (max-width: 480px) { body { font-size: 16px; } h1 { font-size: 1.55rem; } .card { padding: 16px; } .qtext { font-size: 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+<section id="start" class="card">
+  <span class="eyebrow">Historia 1b · Moment 2</span>
+  <h1>Revolutionerna till imperialismen</h1>
+  <p>65 frågor inför provet. Quizet är gjort för att vara svårt, och det ska det vara. Ett resultat runt 70 procent på första försöket är bra.</p>
+  <h2>Så fungerar det</h2>
+  <ol class="rules">
+    <li>Frågan visas först utan svarsalternativ. Svara i huvudet innan du klickar på Visa alternativ.</li>
+    <li>Välj ett alternativ och tala om ifall du är säker eller gissar.</li>
+    <li>Svarar du fel får du veta varför just ditt svar var fel. Frågan kommer sedan tillbaka efter några andra frågor, och du måste svara rätt på den två gånger.</li>
+    <li>Poängen räknas på ditt första försök. På resultatsidan ser du vilka områden du behöver plugga och vilka fel du var säker på.</li>
+  </ol>
+  <p class="muted">Frågorna kommer i blandad ordning från hela momentet, från sjuårskriget till imperialismen i Asien. Räkna med 30–40 minuter.</p>
+  <div class="row"><button id="startBtn" class="primary">Starta quizet</button></div>
+</section>
+
+<section id="quiz" class="card" hidden>
+  <div class="top"><span id="prog"></span><span id="queueInfo"></span></div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="row"><span id="again" class="badge" hidden>Tillbaka: svara rätt igen</span><span id="areaTag" class="eyebrow" hidden></span></div>
+  <p id="qtext" class="qtext"></p>
+
+  <div id="thinkBox" class="think">Svara i huvudet först. Klicka sedan på Visa alternativ.</div>
+  <div id="showRow" class="row"><button id="showBtn" class="primary">Visa alternativ</button><span class="keys">eller tryck mellanslag</span></div>
+
+  <div id="opts" class="opts" hidden></div>
+  <div id="answerRow" class="row" hidden>
+    <button id="sureBtn" class="primary" disabled>Svara: jag är säker</button>
+    <button id="guessBtn" class="secondary" disabled>Svara: jag gissar</button>
+    <span class="keys">1–4 väljer, S eller G svarar</span>
+  </div>
+
+  <div id="fb" class="fb" hidden>
+    <p id="verdict" class="verdict"></p>
+    <p id="whyWrong" hidden></p>
+    <p id="explain"></p>
+    <p id="ref" class="ref"></p>
+    <p id="comeback" class="muted" hidden>Frågan kommer tillbaka om en stund.</p>
+    <div class="row"><button id="nextBtn" class="primary">Nästa fråga</button><span class="keys">eller tryck Enter</span></div>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Resultat på första försöket</span>
+      <p class="score" id="score"></p>
+      <p id="scoreNote"></p>
+    </div>
+    <div class="card">
+      <h2>Per område</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Område</th><th>Rätt</th><th>Läge</th></tr></thead>
+        <tbody id="areaRows"></tbody>
+      </table></div>
+      <p class="muted">Sitter: 80 procent eller mer. Repetera: 50–79 procent. Plugga mer: under 50 procent.</p>
+    </div>
+    <div class="card" id="sureWrongCard">
+      <h2>Fel som du var säker på</h2>
+      <p class="muted">Det här är missuppfattningar. De är farligast, eftersom du inte vet om dem. Läs rätt svar och förklaringen en gång till.</p>
+      <ul class="list" id="sureWrong"></ul>
+    </div>
+    <div class="card">
+      <h2 id="planHead">Plugga på det här, i den här ordningen</h2>
+      <ol class="list" id="plan"></ol>
+    </div>
+    <div class="card">
+      <div class="row">
+        <button id="retryWrong" class="primary">Gör om dina fel</button>
+        <button id="restart" class="secondary">Gör om hela quizet</button>
+      </div>
+      <p class="muted">Bäst effekt får du om du gör om quizet i morgon eller om ett par dagar, inte direkt.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const AREAS = {
+  upp:  { name: "Sjuårskriget och upplysningen", ref: "Perspektiv på historien s. 158, 163–166 (andra upplagan s. 144, 149–152)", plan: "Lär dig de fem tänkarna med en idé var: Voltaire tolerans, Locke naturliga rättigheter och uppror, Montesquieu maktdelning, Rousseau folket beslutar, Wollstonecraft kvinnors rättigheter. Lär dig också vem som vann sjuårskriget och vad Frankrike förlorade." },
+  amer: { name: "Amerikanska revolutionen", ref: "s. 167–169 (andra upplagan s. 153–155)", plan: "Rita kedjan: sjuårskriget, skulder, tullar, ingen representation, Boston Tea Party 1773, självständighet 1776, fred 1783, konstitution 1789. Lär dig vilka som fick rösta och vilka som stod utanför." },
+  fra:  { name: "Franska revolutionen", ref: "s. 170–175 (andra upplagan s. 156–161)", plan: "Lär dig de tre stånden och varför statskassan var tom. Gå igenom året 1789 månad för månad: maj, juni, 14 juli och augusti. Rita kedjan fram till att kungen avrättas." },
+  nap:  { name: "Napoleontiden", ref: "s. 176–179 (andra upplagan s. 162–165)", plan: "Gör tabellen behölls och försvann en gång till. Lär dig 1799, 1804, 1805, 1812 och 1815, och varför Napoleon vann och varför han föll." },
+  ind:  { name: "Industriella revolutionen", ref: "s. 180–187 (andra upplagan s. 166–170)", plan: "Lär dig de fyra förutsättningarna i England: råvaror, pengar, arbetare och köpare. Följ bomullens väg från plantagen till Indien igen, och lär dig förlagssystemet och avindustrialisering." },
+  ide:  { name: "Ideologierna och 1848", ref: "s. 209–217 (andra upplagan s. 190–194)", plan: "Rita tabellen med de tre ideologierna: vad som är viktigast, vad staten ska göra och hur fort samhället ska förändras. Koppla Burke, Smith och Marx till rätt ideologi. Jämför Storbritanniens reformer med Frankrikes revolutioner." },
+  nat:  { name: "Nationalismen", ref: "s. 218–228 (andra upplagan s. 195–200)", plan: "Rita tidslinjen för Tyskland 1862–1871 med de tre krigen och tidslinjen för Italien 1860–1871. Lär dig vad nationalism är och varför den kan både ena och splittra." },
+  isam: { name: "Industrisamhället", ref: "s. 246–253 (andra upplagan s. 220–223)", plan: "Lär dig push och pull med ett exempel på varje. Repetera den andra industriella revolutionen, källorna om barnarbetet och begreppen fackförening, aktiebolag och kartell." },
+  imp:  { name: "Imperialismen", ref: "s. 254–261 (andra upplagan s. 228–235)", plan: "Gå igenom Berlinkonferensen, Omdurman och Kongo. Rita kedjan te, silver, opium och krig. Lär dig hur Japan undvek att bli en koloni och hur européerna själva försvarade imperialismen." },
+};
+
+// o: alternativ, c: index för rätt svar, w: varför varje fel alternativ är fel, f: förklaring
+const Q = [
+  // ---------- upp ----------
+  { a: "upp", q: "Vem vann sjuårskriget 1756–1763 och vad förlorade Frankrike?",
+    o: ["Storbritannien vann. Frankrike förlorade de flesta av sina landområden i Nordamerika.", "Frankrike vann. Storbritannien förlorade sina kolonier längs kusten i Nordamerika.", "Spanien vann. Frankrike förlorade sina sockerkolonier i Karibien till Spanien.", "Ingen vann. Gränserna i Nordamerika blev desamma som före kriget."], c: 0,
+    w: [null, "Det var tvärtom. Efter freden 1763 var Frankrike nästan helt borta från Nordamerika.", "Spanien var inte segraren. Kriget stod främst mellan Storbritannien och Frankrike.", "Kartan ritades om. Kanada och landet öster om Mississippi blev brittiskt."],
+    f: "Sjuårskriget utkämpades i Europa, Indien och Nordamerika. Storbritannien vann men fick stora skulder. Det leder direkt till den amerikanska revolutionen." },
+  { a: "upp", q: "Vad var upplysningen?",
+    o: ["En idérörelse på 1700-talet där människan skulle använda sitt förnuft.", "En kyrklig rörelse på 1700-talet som ville stärka tron på Bibeln.", "En konstriktning på 1600-talet som målade med starkt ljus och skugga.", "En uppfinning på 1700-talet som gjorde det möjligt att lysa upp städerna."], c: 0,
+    w: [null, "Upplysningen ifrågasatte kyrkans sanningar. Den stärkte dem inte.", "Ordet handlar om att upplysa människor med kunskap, inte om ljus i måleriet.", "Det är en ordlek. Upplysningen var idéer, inte gatubelysning."],
+    f: "Upplysningsfilosoferna menade att människan skulle tänka själv i stället för att lita blint på kyrkan och kungen. Naturvetenskapen hade visat att kyrkan haft fel om solen och jorden." },
+  { a: "upp", q: "Vem menade att makten skulle delas mellan en styrande, en lagstiftande och en dömande del?",
+    o: ["Montesquieu", "Rousseau", "Voltaire", "Locke"], c: 0,
+    w: [null, "Rousseau menade att folket skulle besluta. Hans idé gällde vem som har makten, inte hur den delas.", "Voltaire stod för förnuft, tolerans och yttrandefrihet.", "Locke stod för naturliga rättigheter och folkets rätt till uppror."],
+    f: "Montesquieu ville dela makten så att ingen ensam kunde stifta lagar, styra och döma. Minnesregel: M som i maktdelning. Idén finns i USA:s konstitution." },
+  { a: "upp", q: "Vem menade att folket fick göra uppror mot en stat som kränker deras naturliga rättigheter?",
+    o: ["John Locke", "Voltaire", "Mary Wollstonecraft", "Montesquieu"], c: 0,
+    w: [null, "Voltaire krävde tolerans och fri debatt, men han är inte den som förknippas med rätten till uppror.", "Wollstonecraft skrev om kvinnors rättigheter och utbildning.", "Montesquieu skrev om hur makten skulle delas, inte om uppror."],
+    f: "Locke menade att alla har rätt till liv, frihet och egendom. Kränker staten de rättigheterna får folket göra uppror. Idén användes av de amerikanska kolonisterna." },
+  { a: "upp", q: "En bok förbjuds för att den kritiserar kyrkan. Vilken tänkare skulle protestera mest?",
+    o: ["Voltaire, eftersom han krävde tolerans och yttrandefrihet.", "Montesquieu, eftersom han ville att kyrkan skulle bli en egen statsmakt.", "Rousseau, eftersom han ville att kyrkan skulle stifta lagarna.", "Wollstonecraft, eftersom hon ville att bara kvinnor skulle få skriva böcker."], c: 0,
+    w: [null, "Montesquieus tre delar var styrande, lagstiftande och dömande. Kyrkan var ingen av dem.", "Rousseau ville att folket skulle stifta lagarna, inte kyrkan.", "Wollstonecraft ville att kvinnor skulle få samma rättigheter som män, inte fler."],
+    f: "Voltaire kritiserade kyrkan och makthavarna. Hans böcker förbjöds och när han dog 1778 fick han ingen kristen begravning." },
+  { a: "upp", q: "Vad menade Locke med att barn föds som ett oskrivet blad?",
+    o: ["Alla föds lika, och med utbildning kan alla bli bättre.", "Barn föds utan synd, och därför behöver de inte gå i kyrkan.", "Barn ska inte lära sig skriva förrän de är vuxna nog att förstå.", "Barn föds som kungens egendom, och kungen bestämmer deras liv."], c: 0,
+    w: [null, "Idén handlar om kunskap och uppfostran, inte om synd.", "Det är en bokstavlig läsning av bilden. Bladet står för vad människan vet från början.", "Det är tvärtom. Idén var att ingen föds som någon annans egendom eller med en bestämd plats."],
+    f: "Om ingen föds med en färdig plats i samhället kan alla förändras med utbildning. Det utmanade tanken att adeln var född till att styra." },
+
+  // ---------- amer ----------
+  { a: "amer", q: "Varför införde britterna nya tullar i kolonierna efter 1763?",
+    o: ["Sjuårskriget hade gett stora skulder, och kolonierna skulle betala en del.", "Kolonierna hade blivit fattiga, och tullarna skulle ge dem pengar.", "Frankrike krävde tullarna som en del av fredsavtalet efter kriget.", "Kolonisterna hade själva röstat för tullarna i det brittiska parlamentet."], c: 0,
+    w: [null, "Tullarna tog pengar från kolonierna. De gav inga pengar till dem.", "Frankrike hade förlorat kriget och kunde inte ställa krav på Storbritannien.", "Kolonisterna hade inga platser i parlamentet. Det var just det som var problemet."],
+    f: "Segern i sjuårskriget var dyr. Britterna skärpte kontrollen över handeln och införde tullar, bland annat på te. Ny mark väster om Appalacherna fick inte odlas upp." },
+  { a: "amer", q: "Vad betydde parollen no taxation without representation?",
+    o: ["Ingen skatt utan att vi får platser i parlamentet som beslutar om den.", "Ingen skatt alls, eftersom kolonisterna redan hade betalat för kriget.", "Ingen skatt på te, men gärna på andra varor som kom från England.", "Ingen skatt utan att kungen själv kommer till Amerika och förklarar den."], c: 0,
+    w: [null, "Kolonisterna protesterade mot att andra beslutade om skatten. De sa inte nej till all skatt för all framtid.", "Protesten gällde rätten att vara med och besluta, inte en viss vara.", "Representation betyder att ha egna ledamöter i parlamentet, inte ett kungabesök."],
+    f: "Kolonisterna satt inte i parlamentet i London. De tyckte att den som betalar skatt ska få vara med och besluta om den." },
+  { a: "amer", q: "Vad hände vid Boston Tea Party 1773?",
+    o: ["Kolonister klädda som urinvånare kastade te från brittiska skepp i hamnen.", "Kolonisterna bjöd britternas guvernör på te för att förhandla om tullarna.", "Brittiska soldater sköt mot kolonister som vägrade köpa te i hamnen.", "Kolonisterna skrev under självständighetsförklaringen på ett tehus i Boston."], c: 0,
+    w: [null, "Namnet låter som en fest, men det var en protest mot tullarna.", "Det var kolonisterna som agerade, inte soldaterna.", "Självständighetsförklaringen kom 1776, tre år senare."],
+    f: "Tebjudningen i Boston var en protest mot tullarna. Efteråt skärpte britterna tonen, och konflikten blev krig." },
+  { a: "amer", q: "Vilket land hjälpte kolonisterna att vinna kriget mot Storbritannien?",
+    o: ["Frankrike", "Spanien", "Nederländerna", "Ryssland"], c: 0,
+    w: [null, "Frankrike var britternas huvudfiende och kolonisternas viktigaste hjälp.", "Frankrike var den stora hjälpen. Nederländerna är fel svar här.", "Ryssland deltog inte i kriget."],
+    f: "Frankrike ville hämnas för sjuårskriget och hjälpte kolonisterna. 1783 erkände britterna USA. Kriget gjorde samtidigt den franska statens skulder ännu större." },
+  { a: "amer", q: "Vem fick rösta i det nya USA efter 1776?",
+    o: ["De flesta vita män som ägde jord.", "Alla män, både fria och slavar.", "Alla vuxna som bodde i landet.", "Bara presidenten och kongressen."], c: 0,
+    w: [null, "Slavarna fick inga rättigheter. Slaveriet fanns kvar i södern.", "Kvinnor, urinvånare och slavar stod utanför.", "Att rösta och att styra är olika saker. Presidenten och kongressen kom med konstitutionen 1789."],
+    f: "Kravet var att man ägde lite jord, och det gjorde många i nybyggarlandet. Urinvånarna fick inga rättigheter, och slaveriet fanns kvar i södern." },
+  { a: "amer", q: "Vilken upplysningsidé byggdes in i USA:s konstitution 1789?",
+    o: ["Montesquieus maktdelning mellan presidenten, kongressen och högsta domstolen.", "Rousseaus tanke att alla vuxna skulle rösta i varje fråga på torget.", "Wollstonecrafts krav på att kvinnor skulle få rösta och sitta i kongressen.", "Voltaires krav på att kyrkan skulle styra skolorna i alla delstater."], c: 0,
+    w: [null, "USA fick valda representanter, inte direkta folkomröstningar i varje fråga.", "Kvinnor fick inte rösta i USA på mycket länge.", "Voltaire kritiserade kyrkans makt. Han ville inte ge den mer."],
+    f: "Konstitutionen delade makten så att ingen del kunde bli för stark. Presidenten styr, kongressen stiftar lagar och högsta domstolen dömer." },
+
+  // ---------- fra ----------
+  { a: "fra", q: "Vilka tre stånd fanns i Frankrike före revolutionen?",
+    o: ["Präster, adel och tredje ståndet.", "Kungen, adeln och bönderna.", "Adel, borgare och arbetare.", "Präster, soldater och bönder."], c: 0,
+    w: [null, "Kungen stod över stånden. Han var inget eget stånd.", "Borgare och arbetare hörde båda till tredje ståndet.", "Soldaterna var inget eget stånd."],
+    f: "Prästerna var första ståndet och adeln andra. Alla andra, från rika borgare till fattiga bönder, var tredje ståndet. Det var den överlägset största gruppen." },
+  { a: "fra", q: "Varför kallade kungen in generalständerna 1789?",
+    o: ["Staten hade stora skulder, och adeln och kyrkan ville inte börja betala skatt.", "Folket hade stormat Bastiljen, och kungen behövde förhandla om fred.", "Kungen ville införa maktdelning efter förebild från USA.", "Adeln krävde att få rösta om en ny kung efter Ludvig XVI."], c: 0,
+    w: [null, "Bastiljen stormades i juli, efter att generalständerna samlats i maj.", "Kungen ville lösa pengakrisen. Han ville inte dela makten.", "Ingen krävde en ny kung i maj 1789."],
+    f: "Krigen, bland annat stödet till de amerikanska kolonisterna, hade tömt statskassan. Rådgivarna ville att alla jordägare skulle betala skatt, men adeln och kyrkan sa nej." },
+  { a: "fra", q: "Varför var tredje ståndet missnöjt med röstreglerna i generalständerna?",
+    o: ["Varje stånd hade en röst, så präster och adel kunde rösta ned dem två mot en.", "Varje ledamot hade en röst, så de rika borgarna bestämde över bönderna.", "Bara kungen fick rösta, och stånden fick bara lämna förslag.", "Tredje ståndet fick rösta först, och de andra kunde ändra beslutet."], c: 0,
+    w: [null, "Det var just det tredje ståndet krävde: en röst per ledamot.", "Generalständerna röstade, men reglerna gynnade de två första stånden.", "Ordningen var inte problemet. Problemet var att varje stånd bara hade en röst."],
+    f: "Tredje ståndet var flest men hade lika mycket att säga till om som de två andra stånden var för sig. Därför krävde de en röst per ledamot." },
+  { a: "fra", q: "Vad var eden i bollhuset i juni 1789?",
+    o: ["Tredje ståndet lovade att stanna samlat tills Frankrike fått en ny författning.", "Kungen lovade att adeln skulle behålla sina privilegier om revolten upphörde.", "Soldaterna lovade att skydda Paris mot kungens trupper.", "Adeln lovade att börja betala skatt om tredje ståndet gick hem."], c: 0,
+    w: [null, "Eden svors mot kungen, inte av honom.", "Soldaterna hörde inte till dem som svor eden.", "Adeln gav inte efter i juni. Privilegierna avskaffades först i augusti."],
+    f: "Tredje ståndet kallade sig nationalförsamling och svor i ett bollhus i Versailles att inte skiljas åt förrän landet fått en ny författning." },
+  { a: "fra", q: "Vad hände den 14 juli 1789?",
+    o: ["Folket i Paris stormade Bastiljen.", "Kungen Ludvig XVI avrättades.", "Nationalförsamlingen bildades i Versailles.", "Frankrike förklarade krig mot Österrike."], c: 0,
+    w: [null, "Kungen avrättades 1793, flera år senare.", "Nationalförsamlingen bildades i juni.", "Kriget kom 1792."],
+    f: "Bastiljen var en gammal fästning full av vapen. Stormningen räknas som revolutionens början, och 14 juli är Frankrikes nationaldag." },
+  { a: "fra", q: "Vad beslutade nationalförsamlingen i augusti 1789?",
+    o: ["Privilegierna avskaffades och de mänskliga rättigheterna slogs fast.", "Kungen avsattes och Frankrike blev en republik med president.", "Adeln fick tillbaka sin skattefrihet mot att betala landets skulder.", "Alla vuxna, både män och kvinnor, fick rösträtt i hela Frankrike."], c: 0,
+    w: [null, "Republiken kom först 1792.", "Det var tvärtom. Adelns privilegier togs bort.", "Kvinnor fick inte rösta. Det krävde Wollstonecraft redan på 1790-talet."],
+    f: "Ståndssamhället avskaffades och likhet inför lagen blev en princip. Deklarationen om människans och medborgarens rättigheter kom samma månad." },
+  { a: "fra", q: "Vad gjorde revolutionen mer radikal efter 1789?",
+    o: ["Kriget från 1792 och misstankar om att kungen samarbetade med fienden.", "Att kungen frivilligt lämnade makten och flyttade till England.", "Att adeln anslöt sig till revolutionen och krävde republik.", "Att Storbritannien skickade trupper för att hjälpa revolutionärerna."], c: 0,
+    w: [null, "Kungen försökte fly, men han lämnade inte makten frivilligt.", "Adeln förlorade på revolutionen. Många flydde utomlands.", "Storbritannien var revolutionens fiende."],
+    f: "Kriget mot Österrike och Preussen gjorde att kungen sågs som en förrädare. Frankrike blev republik och 1793 avrättades kungen." },
+
+  // ---------- nap ----------
+  { a: "nap", q: "Vad hände med revolutionens idéer när Napoleon styrde Frankrike?",
+    o: ["Han behöll likheten inför lagen men tog bort folkets inflytande i politiken.", "Han tog bort alla idéerna och gav adeln tillbaka sina gamla privilegier.", "Han behöll folkets inflytande i politiken men tog bort likheten inför lagen.", "Han behöll alla idéerna och gav folket större makt än under revolutionen."], c: 0,
+    w: [null, "Adeln fick inte tillbaka sina privilegier. Det behölls från revolutionen.", "Det var tvärtom. Likheten blev kvar, inflytandet försvann.", "Napoleon införde censur och hemlig polis. Folket fick mindre makt."],
+    f: "Napoleon var revolutionens son. Likhet inför lagen, religionsfrihet och karriär efter duglighet behölls. Fri press, republiken och folkets inflytande försvann." },
+  { a: "nap", q: "Vad var Code civil?",
+    o: ["Napoleons lagbok med samma lagar för alla män i Frankrike.", "Napoleons grundlag som gav alla vuxna män rösträtt.", "Napoleons fredsavtal med Storbritannien efter Trafalgar.", "Napoleons förbud mot handel med Storbritannien."], c: 0,
+    w: [null, "Lagboken gav samma lagar, inte rösträtt.", "Det fanns ingen fred med Storbritannien efter Trafalgar.", "Handelsförbudet kallas kontinentalsystemet."],
+    f: "Code civil gjorde likheten inför lagen till lag och spreds till de länder Napoleon erövrade. Kvinnor hade inte samma rättigheter som män." },
+  { a: "nap", q: "Vilket år krönte Napoleon sig själv till kejsare?",
+    o: ["1804", "1799", "1812", "1815"], c: 0,
+    w: [null, "1799 tog han makten genom en statskupp, men då blev han inte kejsare.", "1812 är fälttåget mot Ryssland.", "1815 förlorade han vid Waterloo."],
+    f: "1799 tog Napoleon makten. 1804 krönte han sig själv till kejsare i Notre-Dame. Republiken var därmed borta." },
+  { a: "nap", q: "Varför vann Napoleons arméer så många slag?",
+    o: ["Värnplikt gav stora arméer, och duktiga soldater befordrades.", "Frankrike hade Europas största flotta och styrde haven.", "Napoleon hade kulsprutor, som ingen annan armé hade.", "Napoleon hade stöd av Storbritannien under alla sina krig."], c: 0,
+    w: [null, "Det var Storbritannien som styrde haven efter Trafalgar 1805.", "Kulsprutor kom först i slutet av 1800-talet.", "Storbritannien var Napoleons ständiga fiende."],
+    f: "Värnplikten gav stora arméer. Officerare befordrades efter duglighet, inte efter börd. Arméerna var lättrörliga, och erövrade länder blev lydstater." },
+  { a: "nap", q: "Vad räknas som vändpunkten för Napoleon?",
+    o: ["Fälttåget mot Ryssland 1812.", "Slaget vid Trafalgar 1805.", "Kröningen i Notre-Dame 1804.", "Wienkongressen 1815."], c: 0,
+    w: [null, "Trafalgar gav britterna herraväldet på haven, men Napoleon fortsatte vinna på land.", "Kröningen var en höjdpunkt, ingen vändpunkt.", "Wienkongressen kom efter att Napoleon redan var besegrad."],
+    f: "De flesta soldaterna i den stora armén dog av kyla och hunger på återtåget från Moskva. Efteråt gick fienderna samman. Waterloo 1815 blev slutet." },
+  { a: "nap", q: "Vad var kontinentalsystemet?",
+    o: ["Napoleons förbud för Europa att handla med Storbritannien.", "Napoleons system med lydstater som betalade skatt till Paris.", "Ett förbund mellan Europas kungar för att stoppa Napoleon.", "Napoleons plan att bygga vägar mellan Europas huvudstäder."], c: 0,
+    w: [null, "Lydstaterna fanns, men det är inte vad ordet betyder.", "Förbundet mot Napoleon var en koalition, inte kontinentalsystemet.", "Ordet handlar om handel, inte om vägar."],
+    f: "Napoleon ville knäcka Storbritannien ekonomiskt. Men det smugglades mycket, och när Ryssland bröt förbudet anföll Napoleon 1812." },
+  { a: "nap", q: "Vad bestämde segrarna vid Wienkongressen 1815?",
+    o: ["De gamla kungahusen sattes tillbaka och nya revolutioner skulle stoppas.", "Frankrike delades mellan Storbritannien, Ryssland och Preussen.", "Alla länder i Europa skulle få en grundlag med maktdelning.", "Napoleon fick behålla tronen om han lovade att inte föra krig."], c: 0,
+    w: [null, "Frankrike fick milda villkor och 1792 års gränser.", "Segrarna ville ha tillbaka ordningen från före revolutionen, inte nya grundlagar.", "Napoleon skickades till Sankt Helena i Atlanten."],
+    f: "Segrarna ville ha ordning och stabilitet. Kungafamiljen kom tillbaka i Frankrike. Men kungens makt var inte längre självklar." },
+
+  // ---------- ind ----------
+  { a: "ind", q: "Vad var förlagssystemet?",
+    o: ["Bönder tillverkade varor hemma åt en handelsman som stod för råvaran.", "Fabriksägare lånade pengar av banker för att bygga nya fabriker.", "Bönder sålde sina tyger direkt till kunder i städerna.", "Staten ägde fabrikerna och delade ut arbete till bönderna."], c: 0,
+    w: [null, "Förlagssystemet fanns före fabrikerna.", "Handelsmannen stod mellan bönderna och kunderna.", "Det var privata handelsmän, inte staten."],
+    f: "Handelsmannen lämnade bomull eller ull och hämtade det färdiga tyget. Tillverkningen skedde i hemmen innan fabrikerna tog över." },
+  { a: "ind", q: "Vad gjorde att fabrikerna kunde byggas i städerna i stället för vid forsar?",
+    o: ["Ångmaskinen, som eldades med kol.", "Spinning Jenny, som spann många trådar.", "Järnvägen, som fraktade folk till landet.", "Telegrafen, som skickade order snabbt."], c: 0,
+    w: [null, "Spinning Jenny var en spinnmaskin. Den gav ingen ny kraftkälla.", "Järnvägen kom senare och fraktade varor, men den drev inga maskiner i fabriken.", "Telegrafen kom senare och drev inga maskiner."],
+    f: "Förut måste en fabrik ligga vid strömmande vatten som drev vattenhjul. James Watts förbättrade ångmaskin drevs av kol, och då kunde fabriken ligga nära arbetarna." },
+  { a: "ind", q: "Vilket av följande hörde till Englands förutsättningar för industrialiseringen?",
+    o: ["Kol och järn i marken, pengar från handeln och köpare i kolonierna.", "Gott om skog och forsar, men inga kolonier som konkurrerade.", "En kung med envälde som bestämde vad fabrikerna skulle tillverka.", "Brist på arbetare, som gjorde att man måste uppfinna maskiner."], c: 0,
+    w: [null, "Det beskriver Sverige bättre. England hade tagit slut på mycket av sin skog men hade kol.", "England hade ett parlament. Fabrikerna ägdes av privata företagare.", "Det fanns gott om arbetare, eftersom folk flyttade från landet."],
+    f: "Boken ger fyra förutsättningar: råvaror (bomull, kol och järn), pengar (kapital från handeln, också slavhandeln), arbetare från landet och köpare i England och kolonierna." },
+  { a: "ind", q: "Vad betyder avindustrialisering?",
+    o: ["Att ett land förlorar sin tillverkning.", "Att fabriker flyttar från städerna till landet.", "Att arbetare slår sönder maskiner i protest.", "Att staten förbjuder barnarbete i fabrikerna."], c: 0,
+    w: [null, "Ordet handlar om ett helt land, inte om var fabrikerna ligger.", "Det var ludditerna. Det kallas inte avindustrialisering.", "Det har inget med lagar om barnarbete att göra."],
+    f: "Indien hade tillverkat mycket av världens bomullstyg för hand. Hemvävarna kunde inte konkurrera med de billiga engelska fabrikstygerna." },
+  { a: "ind", q: "Bomullen till de engelska fabrikerna 1830. I vilken ordning gick den?",
+    o: ["Plantager i Amerika, fartyg till Liverpool, järnväg till Manchester, tyg säljs.", "Fabrikerna i Manchester, fartyg till Amerika, plantager, tyg säljs i Indien.", "Indiska vävare, fartyg till London, järnväg till Liverpool, tyg säljs i Amerika.", "Plantager i Indien, järnväg till Liverpool, fartyg till Manchester, tyg säljs."], c: 0,
+    w: [null, "Råvaran kommer först. Bomullen odlades i Amerika och blev tyg i England.", "De indiska vävarna slogs ut. De var inte början på kedjan.", "Manchester ligger inåt land. Fartyget kom till Liverpool och järnvägen tog bomullen vidare."],
+    f: "Förslavade människor odlade bomullen på plantager i Amerika. Den skeppades till Liverpool och fraktades med järnväg till Manchester. Det billiga tyget såldes i England och i kolonierna." },
+  { a: "ind", q: "Vilka var ludditerna?",
+    o: ["Textilarbetare som slog sönder maskiner.", "Uppfinnare som byggde de första ångmaskinerna.", "Fabriksägare som krävde lägre löner.", "Bönder som flyttade till Amerika."], c: 0,
+    w: [null, "Ludditerna var emot maskinerna. De byggde dem inte.", "Ludditerna var arbetare, inte ägare.", "Det beskriver emigranterna, inte ludditerna."],
+    f: "Ludditerna förlorade sina jobb när maskinerna kom. 1812 blev det dödsstraff för att förstöra maskiner." },
+
+  // ---------- ide ----------
+  { a: "ide", q: "Vad är en ideologi?",
+    o: ["En samling idéer om hur samhället ska se ut.", "Ett politiskt parti som sitter i parlamentet.", "En lag som bestämmer hur landet ska styras.", "En religion som säger vad människor ska tro."], c: 0,
+    w: [null, "Partier bygger ofta på en ideologi, men ideologin är idéerna, inte partiet.", "En grundlag är en lag. En ideologi är idéer om hur det borde vara.", "En ideologi handlar om samhället och politiken, inte om tro på Gud."],
+    f: "Konservatism, liberalism och socialism växte fram som svar på revolutionerna och industrialiseringen. Var man stod i samhället påverkade vad man ville." },
+  { a: "ide", q: "Edmund Burke skrev 1790 att revolutionen i Frankrike gick för fort. Vilken ideologi företrädde han?",
+    o: ["Konservatism", "Liberalism", "Socialism", "Nationalism"], c: 0,
+    w: [null, "Liberalerna ville ha frihet för individen och reformer. Burke ville bevara.", "Socialismen växte fram senare, bland fabriksarbetarna.", "Burke skrev om tradition och ordning, inte om att ett folk ska ha en egen stat."],
+    f: "Konservatismen vill bevara det som fungerar och förändra långsamt. Kung, kyrka och tradition ger ordning." },
+  { a: "ide", q: "Vad menade Adam Smith med den osynliga handen?",
+    o: ["Att allas strävan efter vinst ger rikedom åt hela samhället.", "Att staten i hemlighet ska styra priserna på alla varor.", "Att arbetarna i hemlighet ska ta över fabrikerna.", "Att kungen och kyrkan styr samhället utan att synas."], c: 0,
+    w: [null, "Smith ville att staten skulle hålla sig undan marknaden.", "Det är snarare Marx tankar om arbetarna, och de var inte hemliga.", "Det låter som Burkes konservatism, men Burke talade öppet om kung och kyrka."],
+    f: "Smith skrev 1776 att fri handel gör länder rika. Han är liberalismens stora namn inom ekonomin." },
+  { a: "ide", q: "Vad ville Karl Marx enligt Kommunistiska manifestet 1848?",
+    o: ["Att fabrikerna skulle ägas gemensamt.", "Att handeln skulle vara helt fri.", "Att kungen skulle få tillbaka makten.", "Att varje folk skulle få en egen stat."], c: 0,
+    w: [null, "Fri handel är liberalism, Adam Smith.", "Det är konservatism, Burke.", "Det är nationalism."],
+    f: "Marx skrev manifestet tillsammans med Friedrich Engels. Fabriksarbetarna var fattiga, och socialismen ville ha jämlikhet och gemensamt ägande." },
+  { a: "ide", q: "En fabriksägare år 1848 ville ha fri handel och rösträtt. Vilken ideologi passar honom bäst?",
+    o: ["Liberalism", "Konservatism", "Socialism", "Absolutism"], c: 0,
+    w: [null, "Konservatismen passade godsägaren, som ville behålla kungen och kyrkan.", "Socialismen passade arbetaren, som ville dela på ägandet.", "Absolutism betyder kungligt envälde. Det ville fabriksägaren bort från."],
+    f: "Godsägaren var konservativ, fabriksägaren liberal och arbetaren socialist. Var man stod i samhället påverkade vad man ville." },
+  { a: "ide", q: "Hur gick det för revolutionerna 1848 i Wien, Berlin och andra städer?",
+    o: ["De flesta slogs ned, men idéerna levde vidare.", "De segrade, och alla länder fick republik.", "De ledde till att Tyskland enades samma år.", "De stoppades av Napoleon och hans armé."], c: 0,
+    w: [null, "Bara Frankrike fick republik, och den blev kortvarig.", "Försöket att ena Tyskland i Frankfurt 1848 misslyckades. Enandet kom 1871.", "Napoleon dog 1821. Ryssland hjälpte till att slå ned upproren."],
+    f: "1848 kallas folkens vår. Upproren slogs ned, bland annat med Rysslands hjälp. Men kraven på rösträtt, grundlagar och nationella stater levde kvar." },
+  { a: "ide", q: "Varför kallas Storbritanniens väg under 1800-talet reformens väg?",
+    o: ["Förändringen kom steg för steg genom lagar, som vallagen 1832.", "Kungen tog tillbaka all makt efter Napoleon och styrde ensam.", "Arbetarna gjorde revolution och tog över parlamentet.", "Landet fick allmän rösträtt för alla vuxna redan 1832."], c: 0,
+    w: [null, "Det var parlamentet, inte kungen, som drev förändringen.", "Det var Frankrike som hade revolutioner 1830 och 1848.", "Efter 1832 hade omkring 813 000 rösträtt, mest män med bra inkomster."],
+    f: "Regeringen gav efter för kraven: vallagen 1832 och slopade spannmålstullar 1846. Frankrike gick i stället revolutionernas väg 1830 och 1848." },
+  { a: "ide", q: "Varför blev brödet billigare i England efter svälten på Irland 1845–1846?",
+    o: ["Spannmålstullarna togs bort, och billigt spannmål kunde köpas in.", "Irland skickade sin överblivna potatis till England.", "Fabrikerna började tillverka bröd med ångmaskiner.", "Kungen delade ut gratis bröd till arbetarna i städerna."], c: 0,
+    w: [null, "Det var just potatisen som slog fel på Irland.", "Brödet blev billigare genom handeln, inte genom nya maskiner.", "Det var parlamentet som ändrade tullarna, inte kungen."],
+    f: "En miljon människor dog i svälten. Under krisen togs spannmålstullarna bort, som fabriksägarna och arbetarna länge krävt. Storbritannien valde industrins väg." },
+
+  // ---------- nat ----------
+  { a: "nat", q: "Vad är nationalism?",
+    o: ["Idén att ett folk med samma språk och historia ska ha en egen stat.", "Idén att alla folk ska leva i ett enda stort europeiskt rike.", "Idén att kungen ska ha all makt över nationen.", "Idén att staten ska äga fabrikerna i nationen."], c: 0,
+    w: [null, "Det är tvärtom. Nationalismen vill dela upp världen i nationer.", "Nationalismen säger vem som hör ihop, inte hur makten ska fördelas.", "Det är socialism."],
+    f: "Nationalism kan ena små stater, som i Italien och Tyskland, eller splittra stora riken med många folk, som Österrike." },
+  { a: "nat", q: "Vad väckte nationalismen i Tyskland och Italien i början av 1800-talet?",
+    o: ["Napoleons krig och den franska ockupationen.", "Industrialiseringen i England.", "Upptäckten av Amerika.", "Wienkongressens nya kungar."], c: 0,
+    w: [null, "Industrin spred senare idéerna, men den väckte inte känslan.", "Det ligger tre hundra år tidigare.", "Wienkongressen ville bevara den gamla ordningen. Den bekämpade nationalismen."],
+    f: "När franska soldater ockuperade landet blev det tydligt vad man själv var. Tidningar, skolor och järnvägar spred sedan ett gemensamt språk." },
+  { a: "nat", q: "Vilken roll spelade Garibaldi när Italien enades?",
+    o: ["Han tog Sicilien 1860 och lämnade över erövringarna till kungen.", "Han blev Italiens förste kung 1861.", "Han var påve och gav Rom till Italien.", "Han var premiärminister och sökte stöd från Frankrike."], c: 0,
+    w: [null, "Garibaldi blev aldrig kung. Viktor Emanuel II blev Italiens kung.", "Påven styrde Rom och var emot enandet.", "Det var Cavour, premiärminister i Sardinien."],
+    f: "Garibaldi landsteg på Sicilien 1860 med drygt tusen frivilliga i röda skjortor. Kungariket Italien bildades 1861 och Rom blev huvudstad 1871." },
+  { a: "nat", q: "Vilka tre krig förde Preussen under Bismarck innan Tyskland enades?",
+    o: ["Mot Danmark 1864, Österrike 1866 och Frankrike 1870–71.", "Mot Ryssland 1864, Italien 1866 och Storbritannien 1870.", "Mot Frankrike 1864, Danmark 1866 och Österrike 1870.", "Mot Österrike 1864, Ryssland 1866 och Danmark 1870."], c: 0,
+    w: [null, "Varken Ryssland, Italien eller Storbritannien var motståndarna.", "Rätt länder men fel ordning. Frankrike var det sista kriget.", "Ryssland var inte en av motståndarna."],
+    f: "1864 togs Schleswig och Holstein från Danmark. 1866 besegrades Österrike, som hölls utanför Tyskland. Efter segern över Frankrike utropades kejsardömet 1871." },
+  { a: "nat", q: "Var utropades det tyska kejsardömet 1871?",
+    o: ["I spegelsalen i Versailles", "I parlamentet i Frankfurt", "I Wien efter segern över Österrike", "I Rom framför påven"], c: 0,
+    w: [null, "Frankfurt var platsen för försöket 1848, som misslyckades.", "Österrike hölls utanför Tyskland.", "Rom blev Italiens huvudstad samma år, men det har inget med Tyskland att göra."],
+    f: "Kejsaren utropades i Versailles utanför Paris, mitt i kriget mot Frankrike. Det var en förödmjukelse för fransmännen." },
+  { a: "nat", q: "Vad betyder det att Tyskland enades uppifrån?",
+    o: ["Kungen, Bismarck och armén enade landet, inte folket genom val.", "Tyskland enades från norr till söder, med Bayern sist.", "Kejsaren valdes av alla tyska män i allmänna val.", "Kyrkan beslutade att de tyska staterna skulle bli ett land."], c: 0,
+    w: [null, "Det stämmer att sydstaterna kom med sist, men det är inte vad uppifrån betyder.", "Det är tvärtom. Folket röstade inte fram kejsaren.", "Kyrkan hade ingen sådan roll."],
+    f: "1848 försökte folket ena Tyskland genom ett parlament i Frankfurt, och det misslyckades. Bismarck sa att stora frågor avgörs med järn och blod, alltså med vapen och krig." },
+  { a: "nat", q: "Vad var den grundläggande konflikten bakom inbördeskriget i USA 1861–1865?",
+    o: ["Slaveriet, och om det skulle få spridas till de nya delstaterna.", "Tullarna på te, som Storbritannien fortfarande tog ut.", "Frågan om USA skulle få en kung eller en president.", "Kriget mot Mexiko om vem som skulle äga Texas."], c: 0,
+    w: [null, "Tullarna på te hör till revolutionen hundra år tidigare.", "USA hade haft president sedan 1789.", "Inbördeskriget stod mellan nord och syd inne i USA."],
+    f: "Södern levde på bomull som slavar odlade. Sydstaterna bröt sig ur 1861 och Lincoln krigade för att hålla ihop unionen. Nordstaterna vann 1865 och slaveriet förbjöds." },
+
+  // ---------- isam ----------
+  { a: "isam", q: "Vad är skillnaden mellan pushfaktorer och pullfaktorer?",
+    o: ["Push trycker ut människor från hemlandet. Pull lockar till det nya landet.", "Push lockar till det nya landet. Pull trycker ut från hemlandet.", "Push gäller fattiga utvandrare. Pull gäller rika utvandrare.", "Push gäller resan över havet. Pull gäller livet efter ankomsten."], c: 0,
+    w: [null, "Det är tvärtom. Push skjuter bort, pull drar till.", "Begreppen handlar om orsaker, inte om vilka som reste.", "Begreppen handlar om orsaker till att man flyttar."],
+    f: "Push var till exempel brist på jord, missväxt och förföljelse. Pull var billig jord och högre löner i USA." },
+  { a: "isam", q: "Vilken uppfinning gjorde det lättare att emigrera till Amerika?",
+    o: ["Ångbåten, som tog tre veckor i stället för tre månader.", "Telegrafen, som gjorde det möjligt att boka resan.", "Glödlampan, som lyste upp fartygen på natten.", "Bilen, som tog utvandrarna till hamnen."], c: 0,
+    w: [null, "Telegrafen spred nyheter, men den gjorde inte resan kortare.", "Glödlampan kom sent och påverkade inte restiden.", "Bilen kom först i slutet av perioden."],
+    f: "Ångmaskinen från den första industriella revolutionen satt nu i fartygen. Resan blev kortare, säkrare och billigare." },
+  { a: "isam", q: "Vad byggde den andra industriella revolutionen på?",
+    o: ["Stål, elektricitet och olja.", "Ånga, kol och bomull.", "Vattenhjul, ull och järn.", "Hästar, kanaler och trä."], c: 0,
+    w: [null, "Ånga, kol och bomull hör till den första industriella revolutionen.", "Det hör till tiden före industrialiseringen.", "Det är transporter och material från före järnvägen."],
+    f: "Mot slutet av 1800-talet blev stål billigt. Med elektricitet behövde fabrikerna inte ligga vid kol eller vattenfall. Förbränningsmotorn gjorde oljan viktig. Tyskland och USA kom ikapp Storbritannien." },
+  { a: "isam", q: "Vad är en fackförening?",
+    o: ["Arbetare som går samman för bättre lön och villkor.", "Företag som delar upp marknaden och håller samma pris.", "Ett bolag där ägarna bara kan förlora sin insats.", "En metod där arbetet delas upp i små moment."], c: 0,
+    w: [null, "Det är en kartell.", "Det är ett aktiebolag.", "Det är taylorism."],
+    f: "En arbetare ensam kunde sparkas. Hundra arbetare tillsammans kunde stoppa en fabrik. Strejken var arbetarnas viktigaste vapen." },
+  { a: "isam", q: "Vilka två krav stod i centrum för arbetarrörelsen?",
+    o: ["Åtta timmars arbetsdag och allmän rösträtt.", "Fri handel och lägre skatter för företagen.", "Att kungen skulle få tillbaka sin makt.", "Att barn skulle få arbeta fler timmar."], c: 0,
+    w: [null, "Det är liberala krav från fabriksägarna.", "Det är konservatism.", "Det var tvärtom. Arbetarrörelsen ville skydda barnen."],
+    f: "Kravet var åtta timmars arbete, åtta timmars vila och åtta timmars fritid. Arbetarpartier kom in i parlamenten och drev kravet på allmän rösträtt." },
+  { a: "isam", q: "Andrew Ure skrev 1835 att barnen i fabrikerna var glada och att arbetet liknade en lek. Hur ska källan värderas?",
+    o: ["Han försvarade fabrikssystemet och besökte bara fabrikerna. Han har tendens.", "Han arbetade själv i fabriken varje dag. Han är den bästa källan.", "Han skrev på uppdrag av arbetarna. Han ville visa hur svårt de hade det.", "Han skrev efter fabrikslagen. Därför är det han säger sant för alla fabriker."], c: 0,
+    w: [null, "Det var Elizabeth Bentley som arbetade i fabriken. Ure var kemist och besökare.", "Ure försvarade fabrikerna. Han skrev inte för arbetarna.", "En källa blir inte sann för att den kommer efter en lag."],
+    f: "Ure säger ingenting om hur långa dagarna var. Men arbetarnas vittnesmål ska också vägas, eftersom kommittén som förhörde dem ville ha en lag om kortare arbetsdagar." },
+  { a: "isam", q: "Vad bestämde den brittiska fabrikslagen 1833?",
+    o: ["Barn under nio år fick inte arbeta i textilfabrikerna.", "Alla barn under femton år fick gå i skolan gratis.", "Fabriksägare fick anställa barn från fem års ålder.", "Barn fick bara arbeta på natten, när de vuxna sov."], c: 0,
+    w: [null, "Lagen gällde arbete, inte skolgång.", "Lagen satte en nedre gräns på nio år.", "Lagen handlade om ålder och arbetstid, inte om natt och dag."],
+    f: "Barn mellan nio och tretton år fick arbeta högst nio timmar om dagen, och staten anställde inspektörer. Att lagen behövdes visar att yngre barn hade arbetat." },
+  { a: "isam", q: "Vad hände med den svenska riksdagen 1865?",
+    o: ["Ståndsriksdagen ersattes av en riksdag med två kamrar.", "Kvinnor fick rösträtt i riksdagsvalen.", "Kungen fick ensam makt att stifta lagar.", "Riksdagen avskaffades och kungen styrde ensam."], c: 0,
+    w: [null, "Kvinnor fick rösta i riksdagsvalen först 1921.", "Det var tvärtom. Riksdagen blev mer modern.", "Riksdagen fanns kvar, i ny form."],
+    f: "Representationsreformen 1865 tog bort de fyra stånden. Rösträtten berodde fortfarande på inkomst och förmögenhet." },
+
+  // ---------- imp ----------
+  { a: "imp", q: "Vad bestämde stormakterna vid Berlinkonferensen 1884–1885?",
+    o: ["Regler för hur de fick ta land i Afrika. Inga afrikaner var med.", "Exakt var gränserna mellan alla kolonier i Afrika skulle gå.", "Att slavhandeln från Afrika skulle börja igen.", "Att Afrika skulle bli självständigt efter tjugo år."], c: 0,
+    w: [null, "Där bestämdes reglerna, inte alla gränser vid bordet.", "Konferensen sa sig vara emot slavhandeln.", "Konferensen handlade om att ta Afrika, inte lämna det."],
+    f: "Regeln var att den som verkligen styrde ett område fick det. Efteråt gick kapplöpningen om Afrika fort." },
+  { a: "imp", q: "Varför vann britterna vid Omdurman i Sudan 1898?",
+    o: ["De hade kulsprutor och moderna gevär.", "De hade fler soldater än sudaneserna.", "De hade stöd av den sudanesiska kungen.", "De anföll mitt i natten utan förvarning."], c: 0,
+    w: [null, "Sudaneserna var fler. Tekniken avgjorde.", "Britterna slogs mot sudanesiska styrkor.", "Det var vapnen, inte överraskningen, som avgjorde."],
+    f: "Omkring 11 000 sudaneser och 48 britter dog. Samma mönster syns i Kina: industrins teknik gav européerna övertaget." },
+  { a: "imp", q: "Vilka två länder i Afrika var självständiga 1914?",
+    o: ["Etiopien och Liberia", "Egypten och Marocko", "Sydafrika och Kongo", "Algeriet och Sudan"], c: 0,
+    w: [null, "Egypten styrdes av Storbritannien och Marocko av Frankrike och Spanien.", "Sydafrika var brittiskt och Kongo belgiskt.", "Algeriet var franskt och Sudan brittiskt."],
+    f: "Resten av Afrika var uppdelat mellan europeiska stater. Etiopien besegrade Italien vid Adwa 1896." },
+  { a: "imp", q: "Vad var särskilt med Kongo under Leopold II?",
+    o: ["Kungen ägde området själv, och invånarna tvingades samla gummi.", "Kongo var Afrikas enda republik med egna val.", "Kongo styrdes gemensamt av alla stormakter efter Berlinkonferensen.", "Kongo var en brittisk koloni där slaveriet förbjöds tidigt."], c: 0,
+    w: [null, "Kongo var ingen republik. Den belgiske kungen ägde den.", "Leopold fick Kongo som sin egen egendom.", "Kongo var Leopolds, senare Belgiens."],
+    f: "Leopold II styrde Kongo som sin privata egendom. Övergreppen blev kända och 1908 tog Belgien över området." },
+  { a: "imp", q: "Varför sålde britterna opium i Kina?",
+    o: ["De köpte te i Kina och behövde något att betala med i stället för silver.", "De ville göra Kina så svagt att de kunde ta hela landet som koloni.", "Kinas kejsare beställde opium som medicin till sina soldater.", "Opium var lagligt i Storbritannien och britterna ville exportera det."], c: 0,
+    w: [null, "Kina blev försvagat, men motivet var handelsbalansen.", "Det var olagligt att föra in opium i Kina. Det smugglades.", "Opiumet odlades i Indien och smugglades in i Kina."],
+    f: "Britterna drack allt mer te, och allt te kom från Kina. Kina ville ha silver. Med opium från Indien vände handelsbalansen och silvret flödade ut ur Kina." },
+  { a: "imp", q: "Vad fick Storbritannien efter opiumkriget 1839–1842?",
+    o: ["Hongkong", "Shanghai", "Indien", "Japan"], c: 0,
+    w: [null, "Shanghai blev en hamn för handel, men det var Hongkong som blev brittiskt.", "Indien styrdes redan av britterna.", "Japan blev aldrig brittiskt."],
+    f: "Freden i Nanking 1842 gav britterna Hongkong. Det förblev brittiskt till 1997." },
+  { a: "imp", q: "Vad är en intressesfär?",
+    o: ["Ett område där en stormakt har ensamrätt till handel, gruvor och järnvägar.", "Ett område där en stormakt har satt in en egen kung.", "Ett område där flera stormakter delar på styret.", "Ett område som en stormakt köpt av en annan stormakt."], c: 0,
+    w: [null, "I en intressesfär styr stormakten ekonomin, inte genom en egen kung.", "I en intressesfär har en stormakt ensamrätt.", "Ordet handlar om ekonomisk kontroll, inte köp av land."],
+    f: "Kina blev aldrig en koloni, men stormakterna delade upp landet i intressesfärer och fick ojämlika avtal." },
+  { a: "imp", q: "Hur undvek Japan att bli en koloni?",
+    o: ["Japan byggde snabbt upp industri och en ny armé efter västerländsk förebild.", "Japan låg för långt bort från Europa för att någon skulle komma dit.", "Japan hade inga råvaror eller hamnar som stormakterna ville ha.", "Japan stängde sina hamnar för alla utlänningar under hela 1800-talet."], c: 0,
+    w: [null, "USA kom ändå 1853. Kina låg lika långt bort och försvagades.", "Stormakterna ville åt marknaden och hamnarna, precis som i Kina.", "Japan försökte, men tvingades öppna hamnarna 1853–1854."],
+    f: "Efter maktskiftet 1868 med kejsaren Meiji byggde Japan fabriker, järnvägar och en armé efter tysk förebild. Japan besegrade Kina 1895 och Ryssland 1905 och tog själv kolonier." },
+  { a: "imp", q: "Rudyard Kipling skrev 1899 om den vite mannens börda. Vad var budskapet?",
+    o: ["Att de vita hade en plikt att styra och civilisera andra folk.", "Att kolonierna var en ekonomisk förlust som borde avvecklas.", "Att de koloniserade folken borde göra uppror mot européerna.", "Att Europa borde dra sig tillbaka och lämna Asien i fred."], c: 0,
+    w: [null, "Kipling uppmanade tvärtom USA att ta kolonier.", "Kipling stod på kolonisatörernas sida.", "Dikten uppmanade USA att ta ansvar för Filippinerna."],
+    f: "Kipling menade allvar. Erövringen kallades en plikt att civilisera. Bakom fanns också pengar och makt, som opiumet visar." },
+  { a: "imp", q: "Vilket var ett av de viktigaste ekonomiska motiven bakom imperialismen?",
+    o: ["Industrin behövde råvaror och nya marknader för sina varor.", "Europa behövde fler slavar till sina fabriker.", "Kolonierna skulle ta emot Europas arbetslösa adel.", "Europas kungar ville flytta sina huvudstäder till kolonierna."], c: 0,
+    w: [null, "Slavhandeln var förbjuden. Fabrikerna hade lönearbetare.", "Utvandrarna var mest fattiga, inte adel.", "Inget sådant motiv finns i källorna."],
+    f: "Storbritannien hade flest fabriker och därmed störst behov av råvaror och marknader. Till det kom makt, prestige och tanken att den egna kulturen var bättre." },
+];
+
+
+const el = id => document.getElementById(id);
+const LETTERS = ["1", "2", "3", "4"];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let queue, pos, first, need, seen, total, stage, order, chosen, cur;
+
+function startSession(ids) {
+  queue = shuffle(ids); pos = 0; first = {}; need = {}; seen = new Set(); total = ids.length;
+  el("start").hidden = true; el("result").hidden = true; el("quiz").hidden = false;
+  render();
+}
+
+function insertLater(id, gap) {
+  const at = Math.min(pos + 1 + gap, queue.length);
+  queue.splice(at, 0, id);
+}
+
+function render() {
+  if (pos >= queue.length) return finish();
+  cur = queue[pos]; const q = Q[cur];
+  const repeat = seen.has(cur);
+  stage = "think"; chosen = null;
+  order = shuffle([0, 1, 2, 3]);
+  const done = Object.keys(first).length + (repeat ? 0 : 1);
+  el("prog").textContent = repeat ? "Repetition" : "Fråga " + done + " av " + total;
+  const pending = Object.values(need).filter(n => n > 0).length;
+  el("queueInfo").textContent = pending ? pending + " fel att svara rätt på igen" : "";
+  el("barFill").style.width = (Object.keys(first).length / total * 100) + "%";
+  el("again").hidden = !repeat;
+  el("areaTag").hidden = true;
+  el("qtext").textContent = q.q;
+  el("thinkBox").hidden = false; el("showRow").hidden = false;
+  el("opts").hidden = true; el("answerRow").hidden = true; el("fb").hidden = true;
+  el("sureBtn").disabled = true; el("guessBtn").disabled = true;
+  const box = el("opts"); box.innerHTML = "";
+  order.forEach((oi, k) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.type = "button";
+    const key = document.createElement("span"); key.className = "k"; key.textContent = LETTERS[k];
+    const t = document.createElement("span"); t.textContent = q.o[oi];
+    b.append(key, t);
+    b.addEventListener("click", () => choose(k));
+    box.appendChild(b);
+  });
+  el("showBtn").focus({ preventScroll: true });
+  window.scrollTo({ top: 0 });
+}
+
+function showOptions() {
+  if (stage !== "think") return;
+  stage = "choose";
+  el("thinkBox").hidden = true; el("showRow").hidden = true;
+  el("opts").hidden = false; el("answerRow").hidden = false;
+}
+
+function choose(k) {
+  if (stage !== "choose") return;
+  chosen = k;
+  [...el("opts").children].forEach((b, i) => b.classList.toggle("chosen", i === k));
+  el("sureBtn").disabled = false; el("guessBtn").disabled = false;
+}
+
+function submit(sure) {
+  if (stage !== "choose" || chosen === null) return;
+  stage = "feedback";
+  const q = Q[cur]; const picked = order[chosen]; const ok = picked === q.c;
+  const repeat = seen.has(cur);
+  if (!repeat) { first[cur] = { ok, sure }; seen.add(cur); }
+  if (ok) {
+    if (need[cur] > 0) { need[cur]--; if (need[cur] > 0) insertLater(cur, 6); }
+  } else {
+    need[cur] = 2; insertLater(cur, 4);
+  }
+  [...el("opts").children].forEach((b, i) => {
+    b.disabled = true; b.classList.remove("chosen");
+    if (order[i] === q.c) b.classList.add("right");
+    else if (i === chosen) b.classList.add("wrong");
+  });
+  el("answerRow").hidden = true;
+  el("areaTag").textContent = AREAS[q.a].name; el("areaTag").hidden = false;
+  const v = el("verdict");
+  if (ok) {
+    v.className = "verdict ok";
+    v.textContent = need[cur] > 0 ? "Rätt. Svara rätt en gång till, så är frågan klar." : (sure ? "Rätt, och du var säker." : "Rätt, men du gissade. Läs förklaringen så att du vet varför.");
+  } else {
+    v.className = "verdict bad";
+    v.textContent = sure ? "Fel, fast du var säker. Det här är en missuppfattning att rätta till." : "Fel.";
+  }
+  el("whyWrong").hidden = ok;
+  if (!ok) { el("whyWrong").innerHTML = ""; const b = document.createElement("b"); b.textContent = "Därför är ditt svar fel: "; el("whyWrong").append(b, document.createTextNode(q.w[picked])); }
+  el("explain").innerHTML = ""; const b2 = document.createElement("b"); b2.textContent = "Rätt svar: ";
+  const ans = q.o[q.c].replace(/\.$/, "") + ".";
+  const fp = document.createElement("span"); fp.style.display = "block"; fp.style.marginTop = "6px"; fp.textContent = q.f;
+  el("explain").append(b2, document.createTextNode(ans), fp);
+  el("ref").textContent = "Läs: " + AREAS[q.a].ref;
+  el("comeback").hidden = !(need[cur] > 0);
+  el("fb").hidden = false;
+  el("nextBtn").focus({ preventScroll: true });
+}
+
+function next() { if (stage !== "feedback") return; pos++; render(); }
+
+function finish() {
+  el("quiz").hidden = true; el("result").hidden = false;
+  const ids = Object.keys(first).map(Number);
+  const right = ids.filter(i => first[i].ok).length;
+  const pct = Math.round(right / ids.length * 100);
+  el("score").textContent = right + " av " + ids.length;
+  el("scoreNote").textContent = pct >= 85 ? pct + " procent. Mycket starkt på ett svårt quiz." :
+    pct >= 65 ? pct + " procent. Ett bra resultat på det här quizet. Plugga på områdena nedan." :
+    pct + " procent. Quizet är svårt med flit. Följ pluggplanen nedan och gör om quizet om ett par dagar.";
+  const per = {};
+  Object.keys(AREAS).forEach(k => per[k] = { right: 0, total: 0 });
+  ids.forEach(i => { const a = Q[i].a; per[a].total++; if (first[i].ok) per[a].right++; });
+  const rows = el("areaRows"); rows.innerHTML = "";
+  const status = p => p >= .8 ? ["Sitter", "s"] : p >= .5 ? ["Repetera", "r"] : ["Plugga mer", "p"];
+  Object.keys(AREAS).filter(k => per[k].total).forEach(k => {
+    const p = per[k].right / per[k].total; const [label, cls] = status(p);
+    const tr = document.createElement("tr");
+    const a = document.createElement("td"); a.textContent = AREAS[k].name;
+    const n = document.createElement("td"); n.className = "n"; n.textContent = per[k].right + "/" + per[k].total;
+    const s = document.createElement("td"); const pill = document.createElement("span"); pill.className = "pill " + cls; pill.textContent = label; s.appendChild(pill);
+    tr.append(a, n, s); rows.appendChild(tr);
+  });
+  const sw = ids.filter(i => !first[i].ok && first[i].sure);
+  el("sureWrongCard").hidden = sw.length === 0;
+  const ul = el("sureWrong"); ul.innerHTML = "";
+  sw.forEach(i => {
+    const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = Q[i].q;
+    const s = document.createElement("span"); s.textContent = "Rätt svar: " + Q[i].o[Q[i].c];
+    li.append(b, s); ul.appendChild(li);
+  });
+  const weak = Object.keys(AREAS).filter(k => per[k].total && per[k].right / per[k].total < .8)
+    .sort((x, y) => per[x].right / per[x].total - per[y].right / per[y].total);
+  const plan = el("plan"); plan.innerHTML = "";
+  if (!weak.length) {
+    el("planHead").textContent = "Alla områden sitter";
+    const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = "Träna på provets skrivdelar";
+    const s = document.createElement("span"); s.textContent = "Gör en KEPS-tabell för antiken mot medeltiden och en för medeltiden mot nya tiden, och värdera två källor med de fyra kriterierna.";
+    li.append(b, s); plan.appendChild(li);
+  } else {
+    el("planHead").textContent = "Plugga på det här, i den här ordningen";
+    weak.forEach(k => {
+      const li = document.createElement("li"); const b = document.createElement("b");
+      b.textContent = AREAS[k].name + " · " + per[k].right + "/" + per[k].total + " rätt";
+      const s = document.createElement("span"); s.textContent = AREAS[k].plan + " Läs: " + AREAS[k].ref + ".";
+      li.append(b, s); plan.appendChild(li);
+    });
+  }
+  const wrongIds = ids.filter(i => !first[i].ok);
+  el("retryWrong").hidden = wrongIds.length === 0;
+  el("retryWrong").textContent = "Gör om dina " + wrongIds.length + " fel";
+  el("retryWrong").onclick = () => startSession(wrongIds);
+  window.scrollTo({ top: 0 });
+}
+
+el("startBtn").addEventListener("click", () => startSession(Q.map((_, i) => i)));
+el("restart").addEventListener("click", () => startSession(Q.map((_, i) => i)));
+el("showBtn").addEventListener("click", showOptions);
+el("sureBtn").addEventListener("click", () => submit(true));
+el("guessBtn").addEventListener("click", () => submit(false));
+el("nextBtn").addEventListener("click", next);
+document.addEventListener("keydown", e => {
+  if (el("quiz").hidden || e.target.tagName === "INPUT") return;
+  if (stage === "think" && (e.key === " " || e.key === "Enter")) { e.preventDefault(); showOptions(); }
+  else if (stage === "choose" && LETTERS.includes(e.key)) { e.preventDefault(); choose(+e.key - 1); }
+  else if (stage === "choose" && chosen !== null && (e.key === "s" || e.key === "S")) { e.preventDefault(); submit(true); }
+  else if (stage === "choose" && chosen !== null && (e.key === "g" || e.key === "G")) { e.preventDefault(); submit(false); }
+  else if (stage === "feedback" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); next(); }
+});
+</script>
+</body>
+</html>
