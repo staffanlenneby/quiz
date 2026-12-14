@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards: Revolutionerna till imperialismen</title>
+<meta name="theme-color" content="#37435A"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+:root {
+  --bg: #F6F7F9; --card: #FFFFFF; --ink: #2B3445; --muted: #5E6878; --line: #DCE0E7;
+  --navy: #37435A; --gold: #B07D1F; --goldbg: #F8ECD6;
+  --ok: #2E7D4F; --okbg: #E3F2E9; --bad: #B03A2E; --badbg: #FBE7E4;
+  --sel: #E6EAF2;
+  --font: "Lato", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161B24; --card: #1F2633; --ink: #E7EAF0; --muted: #A3ACBB; --line: #333C4C;
+  --navy: #9FB2D6; --gold: #E2B969; --goldbg: #3A3222;
+  --ok: #6FCB95; --okbg: #1D3328; --bad: #F08D80; --badbg: #3A2220; --sel: #2B3446; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161B24; --card: #1F2633; --ink: #E7EAF0; --muted: #A3ACBB; --line: #333C4C;
+  --navy: #9FB2D6; --gold: #E2B969; --goldbg: #3A3222;
+  --ok: #6FCB95; --okbg: #1D3328; --bad: #F08D80; --badbg: #3A2220; --sel: #2B3446; color-scheme: dark }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { background: var(--bg); }
+body { color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.5; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+h1 { font-size: 1.9rem; font-weight: 900; color: var(--navy); margin: 0; line-height: 1.15; text-wrap: balance; }
+h2 { font-size: 1.25rem; color: var(--navy); margin: 0; text-wrap: balance; }
+.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: grid; gap: 14px; }
+.muted { color: var(--muted); }
+p { margin: 0; }
+ol.rules { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid transparent; padding: 12px 18px; font-weight: 700; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.primary { background: var(--navy); color: var(--card); }
+.secondary { background: transparent; color: var(--navy); border-color: var(--line); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--gold); width: 0; transition: width .3s; }
+
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { background:var(--card); color:var(--navy); border:1px solid var(--line); padding:8px 14px; border-radius:99px; font-weight:700; }
+.chip[aria-pressed="true"] { background:var(--navy); color:var(--card); border-color:var(--navy); }
+.flash { min-height: 300px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px 24px;
+  display:grid; place-content:center; text-align:center; gap:14px; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent; }
+.flash .kind { font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); }
+.flash .term { font-size:2rem; font-weight:900; color:var(--navy); line-height:1.15; text-wrap:balance; }
+.flash .def { font-size:1.2rem; line-height:1.5; text-wrap:pretty; }
+.flash .ref { font-size:.85rem; color:var(--muted); }
+.flash .hint { font-size:.85rem; color:var(--muted); }
+.flash.back { border-color: var(--gold); }
+.answer { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.answer button { padding:16px; font-size:1.05rem; }
+.no { background:var(--badbg); color:var(--bad); border-color:var(--bad); }
+.yes { background:var(--okbg); color:var(--ok); border-color:var(--ok); }
+ul.list { margin:0; padding-left:1.2em; display:grid; gap:10px; }
+ul.list span { display:block; color:var(--muted); font-size:.95rem; }
+.big { font-size:2.4rem; font-weight:900; color:var(--navy); font-variant-numeric:tabular-nums; }
+</style></head><body><div class="wrap">
+
+<section id="start" class="card">
+  <span class="eyebrow">Historia 1b · Moment 2</span>
+  <h1>Flashcards inför provet</h1>
+  <p>Alla begrepp, personer och årtal som kommer på provet, 50 kort.</p>
+  <ol class="rules">
+    <li>Läs kortet och säg förklaringen högt eller i huvudet.</li>
+    <li>Tryck på kortet för att vända det.</li>
+    <li>Tryck på <b>Kan</b> eller <b>Kan inte än</b>. Korten du inte kan kommer tillbaka tills du kan dem.</li>
+  </ol>
+  <div><p class="muted" style="margin-bottom:8px">Vilka kort vill du öva på?</p>
+  <div class="chips" id="cats"></div></div>
+  <div><p class="muted" style="margin-bottom:8px">Vad ska stå först på kortet?</p>
+  <div class="chips" id="dirs"><button class="chip" data-d="t" aria-pressed="true">Ordet</button><button class="chip" data-d="d" aria-pressed="false">Förklaringen</button></div></div>
+  <div class="row"><button class="primary" id="go">Börja</button><span class="muted" id="count"></span></div>
+</section>
+
+<section id="play" hidden>
+  <div class="wrap">
+    <div class="top"><span id="prog"></span><span id="left"></span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="flash" id="flash" role="button" tabindex="0" aria-live="polite"></div>
+    <div class="answer" id="answer" hidden><button class="no" id="no">Kan inte än</button><button class="yes" id="yes">Kan</button></div>
+    <div class="row"><button class="secondary" id="quit">Avsluta</button></div>
+  </div>
+</section>
+
+<section id="done" class="card" hidden>
+  <span class="eyebrow">Klart</span>
+  <h2>Du kan alla kort i omgången</h2>
+  <p><span class="big" id="firstOk"></span> <span class="muted" id="firstNote"></span></p>
+  <div id="hardBox" hidden><h2 style="margin-bottom:10px">De här var svårast</h2>
+  <p class="muted" style="margin-bottom:10px">Öva extra på dem i kväll. Läs sidorna i boken om du fortfarande är osäker.</p>
+  <ul class="list" id="hard"></ul></div>
+  <div class="row"><button class="primary" id="againHard">Öva på de svåra igen</button><button class="secondary" id="restart">Till början</button></div>
+</section>
+</div>
+<script>
+const CARDS = [{"k": "Begrepp", "t": "Triangelhandeln", "d": "Handel i tre led på 1700-talet. Vapen och tyg gick från Europa till Afrika, slavar från Afrika till Amerika och socker och bomull från Amerika till Europa.", "r": "Lektion 1 · s. 158–162 / 144–148"}, {"k": "Begrepp", "t": "Sjuårskriget 1756–1763", "d": "Krig mellan Storbritannien och Frankrike i Europa, Nordamerika och Indien. Därför kallas det ett tidigt världskrig. Storbritannien vann men fick stora skulder.", "r": "Lektion 1 · s. 158–162 / 144–148"}, {"k": "Begrepp", "t": "Upplysningen", "d": "En idéströmning på 1700-talet. Tänkarna menade att människan ska använda sitt förnuft och ifrågasätta kungens och kyrkans makt.", "r": "Lektion 2 · s. 163–166 / 149–152"}, {"k": "Begrepp", "t": "Naturliga rättigheter", "d": "Rättigheter som alla människor har från födseln: rätt till liv, frihet och egendom. Idén kommer från John Locke.", "r": "Lektion 2 · s. 163–166 / 149–152"}, {"k": "Begrepp", "t": "Maktdelning", "d": "Makten delas i en lagstiftande, en verkställande och en dömande del, så att ingen får all makt. Idén kommer från Montesquieu.", "r": "Lektion 2 · s. 163–166 / 149–152"}, {"k": "Begrepp", "t": "No taxation without representation", "d": "Ingen skatt utan att vi får vara med och bestämma. Kolonisterna ville inte betala skatt till Storbritannien när de inte fick sitta i det brittiska parlamentet.", "r": "Lektion 3 · s. 167–169 / 153–155"}, {"k": "Begrepp", "t": "Ståndssamhället", "d": "Ett samhälle där du föddes in i ett stånd. I Frankrike fanns tre stånd: prästerna, adeln och tredje ståndet.", "r": "Lektion 4 · s. 170–175 / 156–161"}, {"k": "Begrepp", "t": "Tredje ståndet", "d": "Alla som inte var präster eller adel: bönder, arbetare och borgare. De var nästan hela folket och betalade skatterna, men hade minst makt.", "r": "Lektion 4 · s. 170–175 / 156–161"}, {"k": "Begrepp", "t": "Stormningen av Bastiljen", "d": "Den 14 juli 1789 stormade folket i Paris fängelset Bastiljen. Händelsen blev symbolen för att franska revolutionen började.", "r": "Lektion 4 · s. 170–175 / 156–161"}, {"k": "Begrepp", "t": "Skräckväldet 1793–1794", "d": "Jakobinerna under Robespierre lät avrätta tusentals människor som de såg som fiender till revolutionen.", "r": "Lektion 4 · s. 170–175 / 156–161"}, {"k": "Begrepp", "t": "Fälttåget mot Ryssland 1812", "d": "Napoleon gick in i Ryssland med en enorm armé. Kylan och svälten förstörde nästan hela armén. Det blev början på hans fall.", "r": "Lektion 5 · s. 176–179 / 162–165"}, {"k": "Begrepp", "t": "Wienkongressen 1815", "d": "Segrarna efter Napoleon möttes i Wien och ritade om Europas karta. De ville ha lugn och satte tillbaka de gamla kungahusen.", "r": "Lektion 5 · s. 176–179 / 162–165"}, {"k": "Begrepp", "t": "Industrialisering", "d": "När ett samhälle går från att tillverka saker för hand till att tillverka dem med maskiner i fabriker.", "r": "Lektion 6 · s. 180–187 / 166–170"}, {"k": "Begrepp", "t": "Förlagssystemet", "d": "Arbetet före fabrikerna. En köpman lämnade råvara till familjer som spann och vävde hemma, och betalade dem för det färdiga arbetet.", "r": "Lektion 6 · s. 180–187 / 166–170"}, {"k": "Begrepp", "t": "Ångmaskinen", "d": "En maskin som drevs med kol. Fabrikerna behövde inte längre ligga vid vattenfall utan kunde byggas var som helst.", "r": "Lektion 6 · s. 180–187 / 166–170"}, {"k": "Begrepp", "t": "Avindustrialisering", "d": "När ett lands egen tillverkning slås ut. Indiens handvävda tyger konkurrerades ut av billiga brittiska fabrikstyger.", "r": "Lektion 6 · s. 180–187 / 166–170"}, {"k": "Begrepp", "t": "Urbanisering", "d": "Att allt fler människor flyttar från landsbygden till städerna.", "r": "Lektion 6 · s. 180–187 / 166–170"}, {"k": "Begrepp", "t": "Liberalism", "d": "Ideologi som sätter individens frihet först: yttrandefrihet, rösträtt och fri handel utan regler från staten.", "r": "Lektion 7 · s. 209–217 / 186–189"}, {"k": "Begrepp", "t": "Konservatism", "d": "Ideologi som vill bevara traditioner som kungamakt, kyrka och familj och bara förändra samhället långsamt.", "r": "Lektion 7 · s. 209–217 / 186–189"}, {"k": "Begrepp", "t": "Socialism", "d": "Ideologi som vill att arbetarna ska få det bättre och att fabriker och mark ska ägas gemensamt, så att klyftorna minskar.", "r": "Lektion 7 · s. 209–217 / 186–189"}, {"k": "Begrepp", "t": "Nationalism", "d": "Idén att varje folk med samma språk och kultur ska ha en egen stat.", "r": "Lektion 8 · s. 218–228 / 195–200"}, {"k": "Begrepp", "t": "Amerikanska inbördeskriget 1861–1865", "d": "Krig mellan nordstaterna och sydstaterna i USA. Den stora frågan var slaveriet. Nordstaterna vann och slaveriet avskaffades.", "r": "Lektion 8 · s. 218–228 / 195–200"}, {"k": "Begrepp", "t": "Emigration", "d": "Att flytta från sitt land. Över en miljon svenskar emigrerade till Amerika, främst på grund av fattigdom och brist på jord.", "r": "Lektion 9 · s. 246–253 / 220–223"}, {"k": "Begrepp", "t": "Fackförening", "d": "En förening där arbetare går samman för att kräva bättre lön och arbetsvillkor, till exempel genom att strejka.", "r": "Lektion 9 · s. 246–253 / 220–223"}, {"k": "Begrepp", "t": "Imperialism", "d": "När en stormakt tar kontroll över andra länder och folk, med politisk, ekonomisk eller militär makt.", "r": "Lektion 10 · s. 254–257 / 228–232"}, {"k": "Begrepp", "t": "Kolonialism", "d": "När ett land erövrar ett område och styr det direkt som en koloni.", "r": "Lektion 10 · s. 254–257 / 228–232"}, {"k": "Begrepp", "t": "Berlinkonferensen 1884", "d": "Europeiska stormakter möttes i Berlin och delade upp Afrika mellan sig. Inga afrikaner var med.", "r": "Lektion 10 · s. 254–257 / 228–232"}, {"k": "Begrepp", "t": "Européernas övertag i Afrika", "d": "Kinin skyddade mot malaria, ångbåtar tog dem upp längs floderna och kulsprutor gjorde att de vann striderna.", "r": "Lektion 10 · s. 254–257 / 228–232"}, {"k": "Begrepp", "t": "Etiopien och Liberia", "d": "De enda länderna i Afrika som fortfarande var självständiga 1914.", "r": "Lektion 10 · s. 254–257 / 228–232"}, {"k": "Begrepp", "t": "Opiumkriget 1839–1842", "d": "Britterna sålde opium i Kina. När Kina stoppade handeln blev det krig. Storbritannien vann, fick Hongkong och tvingade Kina att öppna sina hamnar.", "r": "Lektion 11 · s. 257–261 / 232–235"}, {"k": "Begrepp", "t": "Intressesfär", "d": "Ett område i ett land där en stormakt har ensamrätt till handel och järnvägar utan att styra landet direkt. Kina delades upp i intressesfärer.", "r": "Lektion 11 · s. 257–261 / 232–235"}, {"k": "Begrepp", "t": "Japan", "d": "Japan undvek att bli en koloni genom att snabbt bygga upp industri och armé efter västerländsk förebild.", "r": "Lektion 11 · s. 257–261 / 232–235"}, {"k": "Personer", "t": "John Locke", "d": "Engelsk filosof. Alla har naturliga rättigheter till liv, frihet och egendom. Om staten kränker dem får folket göra uppror.", "r": "Lektion 2 · s. 163–166 / 149–152"}, {"k": "Personer", "t": "Montesquieu", "d": "Fransk filosof. Ville dela makten i en lagstiftande, en verkställande och en dömande del.", "r": "Lektion 2 · s. 163–166 / 149–152"}, {"k": "Personer", "t": "Rousseau", "d": "Filosof som menade att folkviljan ska styra. Makten ska komma från folket.", "r": "Lektion 2 · s. 163–166 / 149–152"}, {"k": "Personer", "t": "Voltaire", "d": "Fransk författare. Kämpade för yttrandefrihet och religionsfrihet och kritiserade kyrkan.", "r": "Lektion 2 · s. 163–166 / 149–152"}, {"k": "Personer", "t": "Napoleon", "d": "Fransk general som tog makten genom en statskupp 1799 och blev kejsare 1804. Erövrade stora delar av Europa men förlorade vid Waterloo 1815.", "r": "Lektion 5 · s. 176–179 / 162–165"}, {"k": "Personer", "t": "Adam Smith", "d": "Skotsk ekonom och liberal. Ville ha fri handel och en fri marknad där staten inte lägger sig i.", "r": "Lektion 7 · s. 209–217 / 186–189"}, {"k": "Personer", "t": "Karl Marx", "d": "Tysk tänkare och socialist. Skrev Kommunistiska manifestet 1848. Arbetarna skulle ta makten och fabrikerna ägas gemensamt.", "r": "Lektion 7 · s. 209–217 / 186–189"}, {"k": "Personer", "t": "Garibaldi", "d": "Italiensk frihetskämpe. Erövrade södra Italien med sina frivilliga 1860, och 1861 blev Italien ett enat land.", "r": "Lektion 8 · s. 218–228 / 195–200"}, {"k": "Personer", "t": "Bismarck", "d": "Preussens ledare. Enade Tyskland genom tre krig, och 1871 blev Tyskland ett kejsardöme.", "r": "Lektion 8 · s. 218–228 / 195–200"}, {"k": "Personer", "t": "Leopold II", "d": "Kung av Belgien som ägde Kongo som sin privata egendom. Befolkningen tvingades samla gummi under grymma övergrepp.", "r": "Lektion 10 · s. 254–257 / 228–232"}, {"k": "Årtal", "t": "1776", "d": "USA:s självständighetsförklaring.", "r": ""}, {"k": "Årtal", "t": "1789", "d": "Franska revolutionen börjar. Bastiljen stormas.", "r": ""}, {"k": "Årtal", "t": "1804", "d": "Napoleon blir kejsare.", "r": ""}, {"k": "Årtal", "t": "1815", "d": "Napoleon förlorar vid Waterloo. Wienkongressen ritar om Europas karta.", "r": ""}, {"k": "Årtal", "t": "1848", "d": "Revolutionsåret i Europa. Kommunistiska manifestet ges ut.", "r": ""}, {"k": "Årtal", "t": "1861", "d": "Italien blir enat. Inbördeskriget i USA börjar.", "r": ""}, {"k": "Årtal", "t": "1871", "d": "Tyskland blir enat.", "r": ""}, {"k": "Årtal", "t": "1884", "d": "Berlinkonferensen börjar, där Afrika delas upp.", "r": ""}];
+const el = id => document.getElementById(id);
+const CATS = ["Alla", "Begrepp", "Personer", "Årtal"];
+let cat = "Alla", dir = "t", deck = [], total = 0, known = 0, flipped = false, cur = null, missed = new Set(), firstTry = 0, onlyIds = null;
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pool() { return CARDS.map((c, i) => i).filter(i => cat === "Alla" || CARDS[i].k === cat); }
+CATS.forEach(c => { const b = document.createElement("button"); b.className = "chip"; b.textContent = c; b.setAttribute("aria-pressed", c === cat);
+  b.onclick = () => { cat = c; document.querySelectorAll("#cats .chip").forEach(x => x.setAttribute("aria-pressed", x.textContent === c)); upd(); }; el("cats").appendChild(b); });
+document.querySelectorAll("#dirs .chip").forEach(b => b.onclick = () => { dir = b.dataset.d; document.querySelectorAll("#dirs .chip").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+function upd() { el("count").textContent = pool().length + " kort"; }
+function start(ids) {
+  deck = shuffle(ids.slice()); total = ids.length; known = 0; missed = new Set(); firstTry = 0;
+  seen = new Set();
+  el("start").hidden = true; el("done").hidden = true; el("play").hidden = false; next();
+}
+let seen = new Set();
+function next() {
+  if (!deck.length) return finish();
+  cur = deck.shift(); flipped = false; render();
+}
+function face(c, side) {
+  const term = '<div class="term"></div>', def = '<div class="def"></div>';
+  return side;
+}
+function render() {
+  const c = CARDS[cur], f = el("flash");
+  const showTerm = (dir === "t") !== flipped;
+  f.className = "flash" + (flipped ? " back" : "");
+  f.innerHTML = "";
+  const k = document.createElement("div"); k.className = "kind"; k.textContent = c.k; f.appendChild(k);
+  if (!flipped) {
+    const m = document.createElement("div"); m.className = dir === "t" ? "term" : "def"; m.textContent = dir === "t" ? c.t : c.d; f.appendChild(m);
+    const h = document.createElement("div"); h.className = "hint"; h.textContent = dir === "t" ? "Förklara. Tryck sedan för att vända." : "Vad heter det? Tryck sedan för att vända."; f.appendChild(h);
+  } else {
+    const t = document.createElement("div"); t.className = "term"; t.textContent = c.t; f.appendChild(t);
+    const d = document.createElement("div"); d.className = "def"; d.textContent = c.d; f.appendChild(d);
+    if (c.r) { const r = document.createElement("div"); r.className = "ref"; r.textContent = c.r; f.appendChild(r); }
+  }
+  el("answer").hidden = !flipped;
+  el("prog").textContent = known + " av " + total + " kan du";
+  el("left").textContent = (deck.length + 1) + " kort kvar i högen";
+  el("bar").style.width = (100 * known / total) + "%";
+}
+function flip() { if (!flipped) { flipped = true; render(); el("yes").focus(); } }
+el("flash").onclick = flip;
+el("flash").onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } };
+el("yes").onclick = () => { if (!seen.has(cur)) firstTry++; seen.add(cur); known++; next(); };
+el("no").onclick = () => { seen.add(cur); missed.add(cur); const pos = Math.min(deck.length, 3 + Math.floor(Math.random() * 3)); deck.splice(pos, 0, cur); next(); };
+el("go").onclick = () => start(pool());
+el("quit").onclick = () => { el("play").hidden = true; el("start").hidden = false; };
+el("restart").onclick = () => { el("done").hidden = true; el("start").hidden = false; };
+el("againHard").onclick = () => start([...missed]);
+document.addEventListener("keydown", e => { if (el("play").hidden || !flipped) return; if (e.key === "ArrowRight") el("yes").click(); if (e.key === "ArrowLeft") el("no").click(); });
+function finish() {
+  el("play").hidden = true; el("done").hidden = false;
+  el("firstOk").textContent = firstTry + " av " + total;
+  el("firstNote").textContent = "kunde du redan första gången.";
+  const h = el("hard"); h.innerHTML = "";
+  [...missed].sort((a, b) => a - b).forEach(i => { const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = CARDS[i].t;
+    const s = document.createElement("span"); s.textContent = CARDS[i].d + (CARDS[i].r ? " (" + CARDS[i].r + ")" : ""); li.append(b, s); h.appendChild(li); });
+  el("hardBox").hidden = missed.size === 0; el("againHard").hidden = missed.size === 0;
+}
+upd();
+</script></body></html>
