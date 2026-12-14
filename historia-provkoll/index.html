@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kolla inför provet: Revolutionerna till imperialismen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+/* Layout: en smal kolumn, ett kort i taget. Skifferblått och guld som i lektionernas bilder. */
+:root {
+  --bg: #F6F7F9; --card: #FFFFFF; --ink: #2B3445; --muted: #5E6878; --line: #DCE0E7;
+  --navy: #37435A; --gold: #B07D1F; --goldbg: #F8ECD6;
+  --ok: #2E7D4F; --okbg: #E3F2E9; --bad: #B03A2E; --badbg: #FBE7E4;
+  --sel: #E6EAF2;
+  --font: "Lato", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161B24; --card: #1F2633; --ink: #E7EAF0; --muted: #A3ACBB; --line: #333C4C;
+  --navy: #9FB2D6; --gold: #E2B969; --goldbg: #3A3222;
+  --ok: #6FCB95; --okbg: #1D3328; --bad: #F08D80; --badbg: #3A2220; --sel: #2B3446; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161B24; --card: #1F2633; --ink: #E7EAF0; --muted: #A3ACBB; --line: #333C4C;
+  --navy: #9FB2D6; --gold: #E2B969; --goldbg: #3A3222;
+  --ok: #6FCB95; --okbg: #1D3328; --bad: #F08D80; --badbg: #3A2220; --sel: #2B3446; color-scheme: dark }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { background: var(--bg); }
+body { color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.5; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
+h1 { font-size: 1.9rem; font-weight: 900; color: var(--navy); margin: 0; line-height: 1.15; text-wrap: balance; }
+h2 { font-size: 1.25rem; color: var(--navy); margin: 0; text-wrap: balance; }
+.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; display: grid; gap: 14px; }
+.muted { color: var(--muted); }
+p { margin: 0; }
+ol.rules { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid transparent; padding: 12px 18px; font-weight: 700; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.primary { background: var(--navy); color: var(--card); }
+.secondary { background: transparent; color: var(--navy); border-color: var(--line); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--gold); width: 0; transition: width .3s; }
+.badge { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--goldbg); color: var(--ink); }
+.qtext { font-size: 1.2rem; font-weight: 700; line-height: 1.4; }
+.think { background: var(--goldbg); border-radius: 8px; padding: 12px 14px; font-size: .95rem; }
+.opts { display: grid; gap: 10px; }
+.opt { text-align: left; background: var(--card); color: var(--ink); border: 1.5px solid var(--line); font-weight: 400; display: flex; gap: 12px; align-items: flex-start; }
+.opt .k { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center; background: var(--sel); font-weight: 700; font-size: .85rem; }
+.opt.chosen { border-color: var(--navy); background: var(--sel); }
+.opt.right { border-color: var(--ok); background: var(--okbg); }
+.opt.wrong { border-color: var(--bad); background: var(--badbg); }
+.opt:disabled { opacity: 1; cursor: default; }
+.verdict { font-weight: 900; font-size: 1.1rem; }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.fb { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+.fb b { color: var(--navy); }
+.ref { font-size: .85rem; color: var(--muted); }
+.score { font-size: 2.6rem; font-weight: 900; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { font-size: .8rem; font-weight: 700; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+.pill.s { background: var(--okbg); color: var(--ok); } .pill.r { background: var(--goldbg); color: var(--gold); } .pill.p { background: var(--badbg); color: var(--bad); }
+ul.list, ol.list { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; }
+ul.list li span, ol.list li span { display: block; color: var(--muted); font-size: .95rem; }
+.keys { font-size: .8rem; color: var(--muted); }
+@media (max-width: 480px) { body { font-size: 16px; } h1 { font-size: 1.55rem; } .card { padding: 16px; } .qtext { font-size: 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+<section id="start" class="card">
+  <span class="eyebrow">Historia 1b · Moment 2</span>
+  <h1>Kolla inför provet</h1>
+  <p>22 frågor, två från varje lektion i momentet. Efteråt får du en lista över det du behöver träna mer på inför provet.</p>
+  <h2>Så fungerar det</h2>
+  <ol class="rules">
+    <li>Frågan visas först utan svarsalternativ. Svara i huvudet innan du klickar på Visa alternativ.</li>
+    <li>Välj ett alternativ och tala om ifall du är säker eller gissar.</li>
+    <li>Svarar du fel får du veta varför just ditt svar var fel. Frågan kommer sedan tillbaka efter några andra frågor, och du måste svara rätt på den två gånger.</li>
+    <li>Poängen räknas på ditt första försök. På resultatsidan ser du vilka områden du behöver plugga och vilka fel du var säker på.</li>
+  </ol>
+  <p class="muted">Räkna med en kvart. Skriv av din lista över det du ska träna på i sista rutan på repetitionspapperet.</p>
+  <div class="row"><button id="startBtn" class="primary">Starta quizet</button></div>
+</section>
+
+<section id="quiz" class="card" hidden>
+  <div class="top"><span id="prog"></span><span id="queueInfo"></span></div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="row"><span id="again" class="badge" hidden>Tillbaka: svara rätt igen</span><span id="areaTag" class="eyebrow" hidden></span></div>
+  <p id="qtext" class="qtext"></p>
+
+  <div id="thinkBox" class="think">Svara i huvudet först. Klicka sedan på Visa alternativ.</div>
+  <div id="showRow" class="row"><button id="showBtn" class="primary">Visa alternativ</button><span class="keys">eller tryck mellanslag</span></div>
+
+  <div id="opts" class="opts" hidden></div>
+  <div id="answerRow" class="row" hidden>
+    <button id="sureBtn" class="primary" disabled>Svara: jag är säker</button>
+    <button id="guessBtn" class="secondary" disabled>Svara: jag gissar</button>
+    <span class="keys">1–4 väljer, S eller G svarar</span>
+  </div>
+
+  <div id="fb" class="fb" hidden>
+    <p id="verdict" class="verdict"></p>
+    <p id="whyWrong" hidden></p>
+    <p id="explain"></p>
+    <p id="ref" class="ref"></p>
+    <p id="comeback" class="muted" hidden>Frågan kommer tillbaka om en stund.</p>
+    <div class="row"><button id="nextBtn" class="primary">Nästa fråga</button><span class="keys">eller tryck Enter</span></div>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Resultat på första försöket</span>
+      <p class="score" id="score"></p>
+      <p id="scoreNote"></p>
+    </div>
+    <div class="card" id="bristCard">
+      <h2>Det här ska du träna mer på</h2>
+      <p class="muted">Skriv av listan i sista rutan på repetitionspapperet.</p>
+      <ol class="list" id="brist"></ol>
+    </div>
+    <div class="card">
+      <h2>Per lektion</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Lektion</th><th>Rätt</th><th>Läge</th></tr></thead>
+        <tbody id="areaRows"></tbody>
+      </table></div>
+      <p class="muted">Sitter: 80 procent eller mer. Repetera: 50–79 procent. Plugga mer: under 50 procent.</p>
+    </div>
+    <div class="card" id="sureWrongCard">
+      <h2>Fel som du var säker på</h2>
+      <p class="muted">Det här är missuppfattningar. De är farligast, eftersom du inte vet om dem. Läs rätt svar och förklaringen en gång till.</p>
+      <ul class="list" id="sureWrong"></ul>
+    </div>
+    <div class="card">
+      <h2 id="planHead">Plugga på det här, i den här ordningen</h2>
+      <ol class="list" id="plan"></ol>
+    </div>
+    <div class="card">
+      <div class="row">
+        <button id="retryWrong" class="primary">Gör om dina fel</button>
+        <button id="restart" class="secondary">Gör om hela quizet</button>
+      </div>
+      <p class="muted">Gör om dina fel i kväll, så sitter de bättre på provet.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const AREAS = {
+ "l1": {
+  "name": "Världen binds samman",
+  "ref": "s. 158–162 (andra upplagan s. 144–148)",
+  "plan": "Lär dig triangelhandelns tre led och vem som vann sjuårskriget."
+ },
+ "l2": {
+  "name": "Upplysningen",
+  "ref": "s. 163–166 (andra upplagan s. 149–152)",
+  "plan": "Lär dig en idé per tänkare: Locke, Montesquieu, Rousseau och Voltaire."
+ },
+ "l3": {
+  "name": "Amerikanska revolutionen",
+  "ref": "s. 167–169 (andra upplagan s. 153–155)",
+  "plan": "Lär dig kedjan från sjuårskriget och skatterna till självständigheten 1776."
+ },
+ "l4": {
+  "name": "Franska revolutionen",
+  "ref": "s. 170–175 (andra upplagan s. 156–161)",
+  "plan": "Lär dig de tre stånden, varför revolutionen bröt ut 1789 och vad skräckväldet var."
+ },
+ "l5": {
+  "name": "Napoleontiden",
+  "ref": "s. 176–179 (andra upplagan s. 162–165)",
+  "plan": "Lär dig årtalen 1799, 1804, 1812 och 1815 och vad som hände då."
+ },
+ "l6": {
+  "name": "Industriella revolutionen",
+  "ref": "s. 180–187 (andra upplagan s. 166–170)",
+  "plan": "Lär dig varför det började i Storbritannien och begreppen förlagssystem, avindustrialisering och urbanisering."
+ },
+ "l7": {
+  "name": "Ideologierna och 1848",
+  "ref": "s. 209–217 (andra upplagan s. 186–189)",
+  "plan": "Lär dig vad liberaler, konservativa och socialister ville, och vad som hände 1848."
+ },
+ "l8": {
+  "name": "Nationalismen och USA",
+  "ref": "s. 218–228 (andra upplagan s. 195–200)",
+  "plan": "Lär dig hur Italien och Tyskland enades och varför inbördeskriget i USA bröt ut."
+ },
+ "l9": {
+  "name": "Industrisamhället",
+  "ref": "s. 246–253 (andra upplagan s. 220–223)",
+  "plan": "Lär dig varför människor emigrerade och varför arbetarna bildade fackföreningar."
+ },
+ "l10": {
+  "name": "Imperialismen i Afrika",
+  "ref": "s. 254–257 (andra upplagan s. 228–232)",
+  "plan": "Lär dig Berlinkonferensen, Kongo under Leopold II och varför Europa ville ha kolonier."
+ },
+ "l11": {
+  "name": "Imperialismen i Asien",
+  "ref": "s. 257–261 (andra upplagan s. 232–235)",
+  "plan": "Lär dig opiumkriget, vad en intressesfär är och hur Japan undvek att bli en koloni."
+ }
+};
+
+// o: alternativ, c: index för rätt svar, w: varför varje fel alternativ är fel, f: förklaring
+const Q = [
+ {
+  "a": "l1",
+  "q": "Vad fördes från Afrika till Amerika i triangelhandeln?",
+  "o": [
+   "Slavar som skulle arbeta på plantagerna",
+   "Guld och elfenben till städerna",
+   "Socker och bomull till marknaderna",
+   "Vapen och tyg till kolonisterna"
+  ],
+  "c": 0,
+  "w": [
+   null,
+   "Guld och elfenben gick till Europa, inte till Amerika.",
+   "Socker och bomull gick från Amerika till Europa.",
+   "Vapen och tyg gick från Europa till Afrika."
+  ],
+  "f": "Triangelhandeln hade tre led: varor från Europa till Afrika, slavar från Afrika till Amerika och råvaror från Amerika till Europa.",
+  "l": "Triangelhandeln: slavar fördes från Afrika till plantagerna i Amerika"
+ },
+ {
+  "a": "l1",
+  "q": "Vem vann sjuårskriget 1756–1763?",
+  "o": [
+   "Spanien",
+   "Ryssland",
+   "Frankrike",
+   "Storbritannien"
+  ],
+  "c": 3,
+  "w": [
+   "Spanien var inte huvudmotståndare. Kriget stod mellan Storbritannien och Frankrike.",
+   "Ryssland var inte huvudmotståndare. Kriget stod mellan Storbritannien och Frankrike.",
+   "Frankrike förlorade och miste nästan hela sitt land i Nordamerika.",
+   null
+  ],
+  "f": "Storbritannien vann men fick stora skulder. Skulderna ledde till nya skatter i kolonierna.",
+  "l": "Sjuårskriget: Storbritannien vann mot Frankrike men fick stora skulder"
+ },
+ {
+  "a": "l2",
+  "q": "Vem menade att folket fick göra uppror mot en kung som kränker deras naturliga rättigheter?",
+  "o": [
+   "Montesquieu",
+   "Voltaire",
+   "Adam Smith",
+   "John Locke"
+  ],
+  "c": 3,
+  "w": [
+   "Montesquieu är känd för maktdelningen.",
+   "Voltaire är känd för yttrandefrihet och tolerans.",
+   "Adam Smith skrev om ekonomi och fri handel.",
+   null
+  ],
+  "f": "Locke menade att alla har rätt till liv, frihet och egendom. En stat som tar ifrån folket dessa rättigheter får man göra uppror mot.",
+  "l": "Locke: naturliga rättigheter (liv, frihet, egendom) och rätt till uppror"
+ },
+ {
+  "a": "l2",
+  "q": "Vem kämpade för yttrandefrihet och religiös tolerans?",
+  "o": [
+   "Montesquieu",
+   "Voltaire",
+   "Rousseau",
+   "Locke"
+  ],
+  "c": 1,
+  "w": [
+   "Montesquieu är känd för maktdelningen.",
+   null,
+   "Rousseau är känd för folkviljan.",
+   "Locke är känd för de naturliga rättigheterna."
+  ],
+  "f": "Voltaire kritiserade kyrkan och ville att alla skulle få säga och tro vad de ville.",
+  "l": "Voltaire: yttrandefrihet och religionsfrihet. Rousseau: folkviljan"
+ },
+ {
+  "a": "l3",
+  "q": "Varför höjde Storbritannien skatterna i de amerikanska kolonierna efter 1763?",
+  "o": [
+   "För att straffa kolonisterna för ett uppror",
+   "För att betala skulderna efter sjuårskriget",
+   "För att kungen ville flytta till Amerika",
+   "För att bygga järnvägar i kolonierna"
+  ],
+  "c": 1,
+  "w": [
+   "Upproret kom efter skatterna, inte före.",
+   null,
+   "Kungen hade inga sådana planer.",
+   "Järnvägar fanns inte ännu på 1760-talet."
+  ],
+  "f": "Kriget hade kostat mycket. Britterna menade att kolonisterna skulle vara med och betala.",
+  "l": "Amerikanska revolutionen: skatter efter sjuårskriget, no taxation without representation"
+ },
+ {
+  "a": "l3",
+  "q": "Vilka fick rösta i det nya USA?",
+  "o": [
+   "Bara de som hade stridit i kriget",
+   "Alla män, också slavarna",
+   "Främst vita män som ägde egendom",
+   "Alla vuxna män och kvinnor"
+  ],
+  "c": 2,
+  "w": [
+   "Rösträtten hängde på egendom, inte på krigstjänst.",
+   "Slavarna fick ingen rösträtt.",
+   null,
+   "Kvinnor fick inte rösta."
+  ],
+  "f": "Självständighetsförklaringen sa att alla människor är skapade lika, men kvinnor, slavar och fattiga stod utanför.",
+  "l": "USA 1776: kvinnor, slavar och fattiga fick inte rösta"
+ },
+ {
+  "a": "l4",
+  "q": "Vilka två stånd i Frankrike betalade nästan ingen skatt före 1789?",
+  "o": [
+   "Bönderna och adeln",
+   "Adeln och prästerskapet",
+   "Borgarna och bönderna",
+   "Prästerskapet och borgarna"
+  ],
+  "c": 1,
+  "w": [
+   "Bönderna betalade mest.",
+   null,
+   "Borgarna och bönderna hörde till tredje ståndet, som betalade skatterna.",
+   "Borgarna hörde till tredje ståndet och betalade skatt."
+  ],
+  "f": "Tredje ståndet var nästan hela folket men bar skatterna och hade minst makt.",
+  "l": "Ståndssamhället: adel och präster slapp skatt, tredje ståndet betalade"
+ },
+ {
+  "a": "l4",
+  "q": "Vad hände med kung Ludvig XVI 1793?",
+  "o": [
+   "Han flydde till England",
+   "Han blev kejsare",
+   "Han avrättades",
+   "Han dog av sjukdom i fängelset"
+  ],
+  "c": 2,
+  "w": [
+   "Han försökte fly 1791 men blev stoppad.",
+   "Det var Napoleon som blev kejsare, 1804.",
+   null,
+   "Han dog inte av sjukdom."
+  ],
+  "f": "Kungen dömdes för förräderi och avrättades med giljotin. Därefter kom skräckväldet.",
+  "l": "Franska revolutionen: kungen avrättades 1793, sedan skräckväldet 1793–1794"
+ },
+ {
+  "a": "l5",
+  "q": "Hur fick Napoleon makten i Frankrike 1799?",
+  "o": [
+   "Genom en statskupp",
+   "Han ärvde tronen",
+   "Kungen utsåg honom",
+   "Genom ett val"
+  ],
+  "c": 0,
+  "w": [
+   null,
+   "Napoleon var inte av kunglig släkt.",
+   "Kungen var redan avrättad.",
+   "Han tog makten med våld, inte genom val."
+  ],
+  "f": "Napoleon var en framgångsrik general. Han tog makten 1799 och kröntes till kejsare 1804.",
+  "l": "Napoleon: statskupp 1799, kejsare 1804"
+ },
+ {
+  "a": "l5",
+  "q": "Var förlorade Napoleon sitt sista slag 1815?",
+  "o": [
+   "Trafalgar",
+   "Austerlitz",
+   "Waterloo",
+   "Moskva"
+  ],
+  "c": 2,
+  "w": [
+   "Trafalgar var ett sjöslag 1805.",
+   "Austerlitz var en av hans stora segrar.",
+   null,
+   "Moskva nådde han 1812, men där förlorade han inget slag."
+  ],
+  "f": "Efter Waterloo skickades Napoleon i exil. Samma år ritade Wienkongressen om Europas karta.",
+  "l": "Napoleon: fälttåget mot Ryssland 1812, nederlaget vid Waterloo 1815"
+ },
+ {
+  "a": "l6",
+  "q": "I vilket land började den industriella revolutionen?",
+  "o": [
+   "Frankrike",
+   "Tyskland",
+   "USA",
+   "Storbritannien"
+  ],
+  "c": 3,
+  "w": [
+   "Frankrike industrialiserades senare.",
+   "Tyskland industrialiserades senare.",
+   "USA industrialiserades senare.",
+   null
+  ],
+  "f": "Storbritannien hade kol och järn, pengar från handeln, kolonier och många arbetare.",
+  "l": "Industriella revolutionen började i Storbritannien: kol, järn, kapital och kolonier"
+ },
+ {
+  "a": "l6",
+  "q": "Varför arbetade många barn i fabrikerna?",
+  "o": [
+   "Barn var starkare än vuxna",
+   "Skolan var förbjuden för fattiga",
+   "Familjerna behövde pengarna och barn var billiga",
+   "Lagen krävde att barn skulle arbeta"
+  ],
+  "c": 2,
+  "w": [
+   "Barn var inte starkare. De var billigare.",
+   "Skolan var inte förbjuden. Familjerna hade inte råd att låta barnen gå där.",
+   null,
+   "Ingen lag krävde barnarbete. Lagarna kom senare och begränsade det."
+  ],
+  "f": "Lönerna var låga. Barnen fick ännu lägre lön, och familjerna behövde varje inkomst.",
+  "l": "Industrisamhället: barnarbete, låga löner och urbanisering"
+ },
+ {
+  "a": "l7",
+  "q": "”Förändra lite i taget så att inget går sönder.” Vilken ideologi passar?",
+  "o": [
+   "Liberalism",
+   "Nationalism",
+   "Konservatism",
+   "Socialism"
+  ],
+  "c": 2,
+  "w": [
+   "Liberalerna ville ha mer frihet och fri handel.",
+   "Nationalismen handlar om att varje folk ska ha en egen stat.",
+   null,
+   "Socialisterna ville göra om samhället i grunden."
+  ],
+  "f": "De konservativa ville bevara det som fungerade och ändra försiktigt.",
+  "l": "Konservatism: bevara och förändra långsamt. Liberalism: frihet. Socialism: gemensamt ägande"
+ },
+ {
+  "a": "l7",
+  "q": "Vem skrev Kommunistiska manifestet 1848?",
+  "o": [
+   "Napoleon",
+   "Karl Marx",
+   "Edmund Burke",
+   "Adam Smith"
+  ],
+  "c": 1,
+  "w": [
+   "Napoleon var inte författare till något manifest.",
+   null,
+   "Burke var konservativ.",
+   "Adam Smith var liberal och skrev om fri handel."
+  ],
+  "f": "Marx menade att arbetarna skulle ta över och att fabrikerna skulle ägas gemensamt.",
+  "l": "Karl Marx: socialism, Kommunistiska manifestet 1848"
+ },
+ {
+  "a": "l8",
+  "q": "Vad betyder det att Tyskland enades uppifrån?",
+  "o": [
+   "Frankrike tvingade fram ett enat Tyskland",
+   "Preussen och Bismarck enade landet genom krig och politik",
+   "Folket röstade fram ett enat Tyskland",
+   "Kyrkan bestämde att landet skulle enas"
+  ],
+  "c": 1,
+  "w": [
+   "Frankrike var en motståndare, inte den som enade landet.",
+   null,
+   "Det var inget folkligt val.",
+   "Kyrkan styrde inte enandet."
+  ],
+  "f": "Bismarck enade Tyskland 1871 efter tre krig. Ledarna styrde, inte folket.",
+  "l": "Tysklands enande 1871: Bismarck och Preussen, uppifrån"
+ },
+ {
+  "a": "l8",
+  "q": "Vem erövrade södra Italien 1860?",
+  "o": [
+   "Napoleon",
+   "Garibaldi",
+   "Bismarck",
+   "Leopold II"
+  ],
+  "c": 1,
+  "w": [
+   "Napoleon dog 1821.",
+   null,
+   "Bismarck enade Tyskland.",
+   "Leopold II styrde Belgien och Kongo."
+  ],
+  "f": "Garibaldi och hans frivilliga erövrade Sicilien och södra Italien. Italien blev ett land 1861.",
+  "l": "Italiens enande: Garibaldi i söder, Italien enat 1861"
+ },
+ {
+  "a": "l9",
+  "q": "Vilken av dessa är en pushfaktor för att emigrera från Sverige?",
+  "o": [
+   "Brev från släktingar i USA",
+   "Svältår och brist på jord",
+   "Arbete i amerikanska städer",
+   "Billig jord i Amerika"
+  ],
+  "c": 1,
+  "w": [
+   "Det lockar till Amerika. Det är en pullfaktor.",
+   null,
+   "Det lockar till Amerika. Det är en pullfaktor.",
+   "Det lockar till Amerika. Det är en pullfaktor."
+  ],
+  "f": "Pushfaktorer driver bort från hemlandet. Pullfaktorer lockar till det nya landet.",
+  "l": "Emigration: push (svält, brist på jord) och pull (jord och arbete i Amerika)"
+ },
+ {
+  "a": "l9",
+  "q": "Varför bildade arbetarna fackföreningar?",
+  "o": [
+   "För att stödja kungen mot liberalerna",
+   "För att tillsammans kräva bättre löner och villkor",
+   "För att köpa egna fabriker",
+   "För att få hjälp att emigrera"
+  ],
+  "c": 1,
+  "w": [
+   "Facket hade inget sådant syfte.",
+   null,
+   "Fackföreningar köpte inte fabriker.",
+   "Fackföreningar hjälpte inte till med emigration."
+  ],
+  "f": "En ensam arbetare kunde lätt bytas ut. Tillsammans kunde de strejka och förhandla.",
+  "l": "Fackförening: arbetare går samman för bättre lön och villkor"
+ },
+ {
+  "a": "l10",
+  "q": "Vad var särskilt med Kongo under Leopold II?",
+  "o": [
+   "Landet delades mellan Frankrike och Tyskland",
+   "Landet var självständigt",
+   "Landet var kungens privata egendom",
+   "Landet styrdes av Storbritannien"
+  ],
+  "c": 2,
+  "w": [
+   "Kongo delades inte.",
+   "Kongo var inte självständigt. Det gällde bara Etiopien och Liberia.",
+   null,
+   "Kongo var inte brittiskt."
+  ],
+  "f": "Leopold II ägde Kongo som en privat egendom. Befolkningen tvingades samla gummi under svåra övergrepp.",
+  "l": "Leopold II: Kongo som privat egendom, tvångsarbete för gummi"
+ },
+ {
+  "a": "l10",
+  "q": "Vilket var ett viktigt ekonomiskt motiv bakom imperialismen?",
+  "o": [
+   "Råvaror till fabrikerna och nya marknader",
+   "Att europeiska bönder skulle slippa skatt",
+   "Att sprida demokrati till Afrika",
+   "Att stoppa all handel med Asien"
+  ],
+  "c": 0,
+  "w": [
+   null,
+   "Det hade inget med imperialismen att göra.",
+   "Kolonierna styrdes inte demokratiskt.",
+   "Handeln med Asien ökade i stället."
+  ],
+  "f": "Fabrikerna behövde gummi, bomull och metaller, och de behövde nya köpare till varorna.",
+  "l": "Imperialismens motiv: råvaror, marknader, makt och tanken på att civilisera"
+ },
+ {
+  "a": "l11",
+  "q": "Varför sålde britterna opium i Kina?",
+  "o": [
+   "För att Kina hade anfallit Storbritannien",
+   "För att Kina bad om opium som medicin",
+   "För att få betalt för teet de köpte",
+   "För att opium var förbjudet i Indien"
+  ],
+  "c": 2,
+  "w": [
+   "Kina hade inte anfallit Storbritannien.",
+   "Kina ville stoppa opiumet, inte köpa det.",
+   null,
+   "Opium odlades i Brittiska Indien."
+  ],
+  "f": "Britterna köpte mycket te. Med opiumet fick de tillbaka silvret. När Kina stoppade handeln blev det krig 1839–1842.",
+  "l": "Opiumkriget 1839–1842: Kina stoppade opiumet, Storbritannien fick Hongkong"
+ },
+ {
+  "a": "l11",
+  "q": "Vad fick Storbritannien efter opiumkriget?",
+  "o": [
+   "Hela Kina",
+   "Hongkong",
+   "Japan",
+   "Indien"
+  ],
+  "c": 1,
+  "w": [
+   "Kina blev aldrig en hel koloni.",
+   null,
+   "Japan blev aldrig en koloni.",
+   "Indien var redan brittiskt sedan tidigare."
+  ],
+  "f": "Kina tvingades också öppna hamnar. Senare delades Kina i intressesfärer.",
+  "l": "Kina: Hongkong till Storbritannien, sedan intressesfärer"
+ }
+];
+
+
+const el = id => document.getElementById(id);
+const LETTERS = ["1", "2", "3", "4"];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let queue, pos, first, need, seen, total, stage, order, chosen, cur;
+
+function startSession(ids) {
+  queue = shuffle(ids); pos = 0; first = {}; need = {}; seen = new Set(); total = ids.length;
+  el("start").hidden = true; el("result").hidden = true; el("quiz").hidden = false;
+  render();
+}
+
+function insertLater(id, gap) {
+  const at = Math.min(pos + 1 + gap, queue.length);
+  queue.splice(at, 0, id);
+}
+
+function render() {
+  if (pos >= queue.length) return finish();
+  cur = queue[pos]; const q = Q[cur];
+  const repeat = seen.has(cur);
+  stage = "think"; chosen = null;
+  order = shuffle([0, 1, 2, 3]);
+  const done = Object.keys(first).length + (repeat ? 0 : 1);
+  el("prog").textContent = repeat ? "Repetition" : "Fråga " + done + " av " + total;
+  const pending = Object.values(need).filter(n => n > 0).length;
+  el("queueInfo").textContent = pending ? pending + " fel att svara rätt på igen" : "";
+  el("barFill").style.width = (Object.keys(first).length / total * 100) + "%";
+  el("again").hidden = !repeat;
+  el("areaTag").hidden = true;
+  el("qtext").textContent = q.q;
+  el("thinkBox").hidden = false; el("showRow").hidden = false;
+  el("opts").hidden = true; el("answerRow").hidden = true; el("fb").hidden = true;
+  el("sureBtn").disabled = true; el("guessBtn").disabled = true;
+  const box = el("opts"); box.innerHTML = "";
+  order.forEach((oi, k) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.type = "button";
+    const key = document.createElement("span"); key.className = "k"; key.textContent = LETTERS[k];
+    const t = document.createElement("span"); t.textContent = q.o[oi];
+    b.append(key, t);
+    b.addEventListener("click", () => choose(k));
+    box.appendChild(b);
+  });
+  el("showBtn").focus({ preventScroll: true });
+  window.scrollTo({ top: 0 });
+}
+
+function showOptions() {
+  if (stage !== "think") return;
+  stage = "choose";
+  el("thinkBox").hidden = true; el("showRow").hidden = true;
+  el("opts").hidden = false; el("answerRow").hidden = false;
+}
+
+function choose(k) {
+  if (stage !== "choose") return;
+  chosen = k;
+  [...el("opts").children].forEach((b, i) => b.classList.toggle("chosen", i === k));
+  el("sureBtn").disabled = false; el("guessBtn").disabled = false;
+}
+
+function submit(sure) {
+  if (stage !== "choose" || chosen === null) return;
+  stage = "feedback";
+  const q = Q[cur]; const picked = order[chosen]; const ok = picked === q.c;
+  const repeat = seen.has(cur);
+  if (!repeat) { first[cur] = { ok, sure }; seen.add(cur); }
+  if (ok) {
+    if (need[cur] > 0) { need[cur]--; if (need[cur] > 0) insertLater(cur, 6); }
+  } else {
+    need[cur] = 2; insertLater(cur, 4);
+  }
+  [...el("opts").children].forEach((b, i) => {
+    b.disabled = true; b.classList.remove("chosen");
+    if (order[i] === q.c) b.classList.add("right");
+    else if (i === chosen) b.classList.add("wrong");
+  });
+  el("answerRow").hidden = true;
+  el("areaTag").textContent = AREAS[q.a].name; el("areaTag").hidden = false;
+  const v = el("verdict");
+  if (ok) {
+    v.className = "verdict ok";
+    v.textContent = need[cur] > 0 ? "Rätt. Svara rätt en gång till, så är frågan klar." : (sure ? "Rätt, och du var säker." : "Rätt, men du gissade. Läs förklaringen så att du vet varför.");
+  } else {
+    v.className = "verdict bad";
+    v.textContent = sure ? "Fel, fast du var säker. Det här är en missuppfattning att rätta till." : "Fel.";
+  }
+  el("whyWrong").hidden = ok;
+  if (!ok) { el("whyWrong").innerHTML = ""; const b = document.createElement("b"); b.textContent = "Därför är ditt svar fel: "; el("whyWrong").append(b, document.createTextNode(q.w[picked])); }
+  el("explain").innerHTML = ""; const b2 = document.createElement("b"); b2.textContent = "Rätt svar: ";
+  const ans = q.o[q.c].replace(/\.$/, "") + ".";
+  const fp = document.createElement("span"); fp.style.display = "block"; fp.style.marginTop = "6px"; fp.textContent = q.f;
+  el("explain").append(b2, document.createTextNode(ans), fp);
+  el("ref").textContent = "Läs: " + AREAS[q.a].ref;
+  el("comeback").hidden = !(need[cur] > 0);
+  el("fb").hidden = false;
+  el("nextBtn").focus({ preventScroll: true });
+}
+
+function next() { if (stage !== "feedback") return; pos++; render(); }
+
+function finish() {
+  el("quiz").hidden = true; el("result").hidden = false;
+  const ids = Object.keys(first).map(Number);
+  const right = ids.filter(i => first[i].ok).length;
+  const pct = Math.round(right / ids.length * 100);
+  el("score").textContent = right + " av " + ids.length;
+  el("scoreNote").textContent = pct >= 85 ? pct + " procent. Du är väl förberedd. Träna på den fria uppgiften." :
+    pct >= 60 ? pct + " procent. Du kan mycket. Träna på listan nedan i kväll." :
+    pct + " procent. Börja med listan nedan i kväll och läs sidorna som står där.";
+  const per = {};
+  Object.keys(AREAS).forEach(k => per[k] = { right: 0, total: 0 });
+  ids.forEach(i => { const a = Q[i].a; per[a].total++; if (first[i].ok) per[a].right++; });
+  const rows = el("areaRows"); rows.innerHTML = "";
+  const status = p => p >= .8 ? ["Sitter", "s"] : p >= .5 ? ["Repetera", "r"] : ["Plugga mer", "p"];
+  Object.keys(AREAS).filter(k => per[k].total).forEach(k => {
+    const p = per[k].right / per[k].total; const [label, cls] = status(p);
+    const tr = document.createElement("tr");
+    const a = document.createElement("td"); a.textContent = AREAS[k].name;
+    const n = document.createElement("td"); n.className = "n"; n.textContent = per[k].right + "/" + per[k].total;
+    const s = document.createElement("td"); const pill = document.createElement("span"); pill.className = "pill " + cls; pill.textContent = label; s.appendChild(pill);
+    tr.append(a, n, s); rows.appendChild(tr);
+  });
+  const bl = el("brist"); bl.innerHTML = "";
+  const missed = ids.filter(i => !first[i].ok);
+  el("bristCard").hidden = missed.length === 0;
+  missed.sort((x, y) => Object.keys(AREAS).indexOf(Q[x].a) - Object.keys(AREAS).indexOf(Q[y].a)).forEach(i => {
+    const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = Q[i].l;
+    const s = document.createElement("span"); s.textContent = "Läs: " + AREAS[Q[i].a].ref;
+    li.append(b, s); bl.appendChild(li);
+  });
+  const sw = ids.filter(i => !first[i].ok && first[i].sure);
+  el("sureWrongCard").hidden = sw.length === 0;
+  const ul = el("sureWrong"); ul.innerHTML = "";
+  sw.forEach(i => {
+    const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = Q[i].q;
+    const s = document.createElement("span"); s.textContent = "Rätt svar: " + Q[i].o[Q[i].c];
+    li.append(b, s); ul.appendChild(li);
+  });
+  const weak = Object.keys(AREAS).filter(k => per[k].total && per[k].right / per[k].total < .8)
+    .sort((x, y) => per[x].right / per[x].total - per[y].right / per[y].total);
+  const plan = el("plan"); plan.innerHTML = "";
+  if (!weak.length) {
+    el("planHead").textContent = "Alla områden sitter";
+    const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = "Träna på provets skrivdelar";
+    const s = document.createElement("span"); s.textContent = "Välj två revolutioner och skriv tre orsaker, tre följder och en sak som finns kvar i dag.";
+    li.append(b, s); plan.appendChild(li);
+  } else {
+    el("planHead").textContent = "Plugga på det här, i den här ordningen";
+    weak.forEach(k => {
+      const li = document.createElement("li"); const b = document.createElement("b");
+      b.textContent = AREAS[k].name + " · " + per[k].right + "/" + per[k].total + " rätt";
+      const s = document.createElement("span"); s.textContent = AREAS[k].plan + " Läs: " + AREAS[k].ref + ".";
+      li.append(b, s); plan.appendChild(li);
+    });
+  }
+  const wrongIds = ids.filter(i => !first[i].ok);
+  el("retryWrong").hidden = wrongIds.length === 0;
+  el("retryWrong").textContent = "Gör om dina " + wrongIds.length + " fel";
+  el("retryWrong").onclick = () => startSession(wrongIds);
+  window.scrollTo({ top: 0 });
+}
+
+el("startBtn").addEventListener("click", () => startSession(Q.map((_, i) => i)));
+el("restart").addEventListener("click", () => startSession(Q.map((_, i) => i)));
+el("showBtn").addEventListener("click", showOptions);
+el("sureBtn").addEventListener("click", () => submit(true));
+el("guessBtn").addEventListener("click", () => submit(false));
+el("nextBtn").addEventListener("click", next);
+document.addEventListener("keydown", e => {
+  if (el("quiz").hidden || e.target.tagName === "INPUT") return;
+  if (stage === "think" && (e.key === " " || e.key === "Enter")) { e.preventDefault(); showOptions(); }
+  else if (stage === "choose" && LETTERS.includes(e.key)) { e.preventDefault(); choose(+e.key - 1); }
+  else if (stage === "choose" && chosen !== null && (e.key === "s" || e.key === "S")) { e.preventDefault(); submit(true); }
+  else if (stage === "choose" && chosen !== null && (e.key === "g" || e.key === "G")) { e.preventDefault(); submit(false); }
+  else if (stage === "feedback" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); next(); }
+});
+</script>
+</body>
+</html>
